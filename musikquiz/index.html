@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
-<title>Caroline och hennes poler – musikquiz</title>
+<title>Carolines musikquiz med sina polerz</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Abril Fatface";src:url(abril.woff2) format("woff2");font-display:swap}
 /* Enkel CSS med flit: ska fungera i äldre TV-webbläsare. 1rem räknas ut i skriptet så att allt ryms på skärmen. */
 *{box-sizing:border-box}
-html,body{margin:0;background:#8f1230;color:#fff3e2}
+html,body{margin:0;background:#650a2a;color:#fff6e6}
 body{font:500 1.3rem/1.35 Archivo,Arial,sans-serif;overflow-x:hidden}
-h1,h2,.big{font-family:"Archivo Black",Arial Black,Arial,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,.big{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
 button,input{font:700 1.35rem/1.2 Archivo,Arial,sans-serif;color:inherit}
-button{background:#5f0a20;border:.2rem solid transparent;border-radius:.7rem;padding:.8rem 1.3rem;min-height:44px;cursor:pointer;text-align:left}
-button:focus,input:focus{outline:.35rem solid #fff3e2;outline-offset:.15rem}
-button.main{background:#ffc9d6;color:#4a0618}
-button.on{background:#fff3e2;color:#4a0618}
+button{background:#3f0419;border:.2rem solid transparent;border-radius:.7rem;padding:.8rem 1.3rem;min-height:44px;cursor:pointer;text-align:left}
+button:focus,input:focus{outline:.35rem solid #fff6e6;outline-offset:.15rem}
+button.main{background:#f7d78f;color:#3a0316}
+button.on{background:#fff6e6;color:#3a0316}
 [hidden]{display:none!important}
 #start{position:relative;min-height:100vh;overflow:hidden;padding:1.4rem 5rem 1rem}
 #start>div{position:relative;width:43rem;max-width:100%}
@@ -23,37 +24,37 @@ button.on{background:#fff3e2;color:#4a0618}
 #start p{margin:.9rem 0 1.1rem;max-width:36rem}
 .lab{font-weight:700;margin:.8rem 0 .5rem}
 .row button,.row input{margin:0 .7rem .7rem 0}
-.row input{width:9.4rem;background:#5f0a20;border:0;border-radius:.7rem;padding:.8rem 1rem;min-height:44px}
+.row input{width:9.4rem;background:#3f0419;border:0;border-radius:.7rem;padding:.8rem 1rem;min-height:44px}
 #go{font-size:1.8rem;padding:1.1rem 2.4rem;margin-top:1rem}
 #vinyl{position:absolute!important;right:-9rem;top:3.5rem;width:38rem!important;height:38rem;max-width:none!important}
 #game{padding:1.2rem 2rem;height:45rem;position:relative}
 #top{display:flex;justify-content:space-between;align-items:center;height:4.6rem}
 #pos{font-weight:700}
 #score{display:flex}
-#score div{background:#5f0a20;border-radius:.7rem;padding:.5rem 1.1rem;margin-left:.7rem;font-weight:700;white-space:nowrap}
-#score .turn{background:#fff3e2;color:#4a0618}
+#score div{background:#3f0419;border-radius:.7rem;padding:.5rem 1.1rem;margin-left:.7rem;font-weight:700;white-space:nowrap}
+#score .turn{background:#fff6e6;color:#3a0316}
 #mid{display:flex;margin-top:.6rem}
 #left{width:43rem;flex:none;margin-right:2rem}
-#vid{position:relative;width:43rem;height:24.2rem;background:#1d0209;border-radius:.7rem;overflow:hidden}
+#vid{position:relative;width:43rem;height:24.2rem;background:#24010d;border-radius:.7rem;overflow:hidden}
 #vid iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
-#err{position:absolute;left:0;right:0;top:0;bottom:0;padding:7rem 4rem;text-align:center;background:#1d0209}
-#err a{color:#ffc9d6}
+#err{position:absolute;left:0;right:0;top:0;bottom:0;padding:7rem 4rem;text-align:center;background:#24010d}
+#err a{color:#f7d78f}
 #song{font-size:2.3rem;margin-top:1.1rem}
 #art{margin:.3rem 0 1rem}
 #ctl button{margin-right:.7rem}
 #right{flex:1;min-width:0}
-#who{font-weight:700;color:#ffc9d6;min-height:1.8rem}
+#who{font-weight:700;color:#f7d78f;min-height:1.8rem}
 #q{font-size:1.85rem;line-height:1.2;margin:.5rem 0 1.1rem;font-family:Archivo,Arial,sans-serif;font-weight:700}
 #opts button{display:block;width:100%;margin-bottom:.65rem;font-size:1.45rem}
-#opts .bad{background:none;border-color:#5f0a20;text-decoration:line-through;opacity:.75}
-#opts .good{background:#fff3e2;color:#4a0618}
+#opts .bad{background:none;border-color:#3f0419;text-decoration:line-through;opacity:.75}
+#opts .good{background:#fff6e6;color:#3a0316}
 #fact{margin:.9rem 0;font-size:1.25rem}
 #fact b{display:block;font-size:1.5rem}
 #end{padding:4rem 5rem;min-height:100vh}
 #end h1{font-size:4.6rem;margin-bottom:2rem}
 .res{display:flex;align-items:center;margin-bottom:1rem;font-size:1.8rem;font-weight:700}
 .res span{width:14rem;flex:none;overflow:hidden;text-overflow:ellipsis}
-.res i{display:block;height:3.4rem;background:#ffc9d6;border-radius:.5rem;min-width:.4rem}
+.res i{display:block;height:3.4rem;background:#f7d78f;border-radius:.5rem;min-width:.4rem}
 .res em{font-style:normal;margin-left:1rem;white-space:nowrap}
 #end button{margin:1.5rem .7rem 0 0}
 body.phone #start{padding:1.6rem 1.1rem}body.phone #start h1{font-size:2.7rem}
@@ -67,33 +68,45 @@ body.phone #song{font-size:1.4rem}body.phone #q{font-size:1.35rem}body.phone #fa
 body.phone #ctl button{margin-bottom:.5rem}body.phone #right{margin-top:1rem}
 body.phone #end{padding:2rem 1.1rem}body.phone #end h1{font-size:2.4rem}
 body.phone .res{font-size:1.1rem}body.phone .res span{width:6rem}
-@media(prefers-reduced-motion:no-preference){#vinyl g{animation:s 9s linear infinite;transform-origin:200px 200px}@keyframes s{to{transform:rotate(360deg)}}}
+
 #start h2{font-size:1.9rem;margin-top:1.2rem}#join{margin-top:1.6rem}#join .lab{display:block}
-#code{background:#fff3e2;color:#4a0618;border-radius:.7rem;padding:.6rem 1.2rem;font-weight:700;font-size:1.6rem}#code:empty{display:none}
-.opt{display:flex!important;align-items:center;width:100%;margin-bottom:.7rem;font-size:1.5rem;font-weight:700;line-height:1.2;background:#5f0a20;border-radius:.7rem;padding:.9rem 1.2rem}
-.opt b{flex:none;width:2.6rem;font-family:"Archivo Black",Arial Black,Arial,sans-serif;font-weight:400;color:#ffc9d6}.opt.on b{color:#8f1230}
+#code{background:#fff6e6;color:#3a0316;border-radius:.7rem;padding:.6rem 1.2rem;font-weight:700;font-size:1.6rem}#code:empty{display:none}
+.opt{display:flex!important;align-items:center;width:100%;margin-bottom:.7rem;font-size:1.5rem;font-weight:700;line-height:1.2;background:#3f0419;border-radius:.7rem;padding:.9rem 1.2rem}
+.opt b{flex:none;width:2.6rem;font-family:"Abril Fatface",Georgia,serif;font-weight:400;color:#f7d78f}.opt.on b{color:#650a2a}
 #nav{margin-top:1.2rem}#nav button{margin-right:.7rem}
-.ans{margin-bottom:1.2rem}.ans p{margin:0;font-size:1.15rem;line-height:1.25}.ans b{display:block;font-size:1.65rem;line-height:1.2;margin:.25rem 0;color:#ffc9d6}.ans .wrong{color:#fff3e2;text-decoration:line-through}
+.ans{margin-bottom:1.2rem}.ans p{margin:0;font-size:1.15rem;line-height:1.25}.ans b{display:block;font-size:1.65rem;line-height:1.2;margin:.25rem 0;color:#f7d78f}.ans .wrong{color:#fff6e6;text-decoration:line-through}
 #end p{max-width:44rem}#end>div>button{margin-right:.7rem}#end h2{font-size:1.4rem;margin:1.8rem 0 .7rem}
 body.phone .opt,body.phone .ans b{font-size:1.15rem}body.phone .ans p{font-size:1rem}body.phone #start h2{font-size:1.4rem}body.phone #code{display:inline-block;margin:.5rem 0;font-size:1.1rem}
 body.phone #start>div{display:flex;flex-direction:column}body.phone #join{order:1;margin-top:0}body.phone #host{order:2;margin-top:1.6rem}
 body.mob #vid,body.mob #ctl{display:none}body.phone #end .ans p{max-width:none}
-#cover{position:absolute;left:0;right:0;top:0;bottom:0;background:#1d0209;display:flex;align-items:center;justify-content:center}#cover svg{height:88%}#nr{font-size:3.4rem;line-height:1.1;text-align:center;font-family:"Archivo Black",Arial Black,Arial,sans-serif;padding:0 3rem}body.phone #nr{font-size:1.6rem}
+#cover{position:absolute;left:0;right:0;top:0;bottom:0;background:#24010d;display:flex;align-items:center;justify-content:center}#cover svg{height:88%}#nr{font-size:3.4rem;line-height:1.1;text-align:center;font-family:"Abril Fatface",Georgia,serif;padding:0 3rem}body.phone #nr{font-size:1.6rem}
 #lobby{padding:2rem 5rem}#lobby h1{font-size:3.6rem}#steps{display:flex;margin:1.4rem 0}#steps>div{width:33rem;margin-right:4rem}#steps h2{font-size:2rem}#steps p{margin:.6rem 0;font-size:1.35rem}
 .qr{width:19rem;height:19rem;background:#fff;border-radius:.7rem;padding:1.2rem}.qr svg{width:100%;height:100%;display:block}
 body.phone #lobby{padding:1.6rem 1.1rem}body.phone #lobby h1{font-size:2.4rem}body.phone #steps{display:block}body.phone #steps>div{width:auto;margin:0 0 1.6rem}body.phone #steps h2{font-size:1.4rem}body.phone #steps p{font-size:1.05rem}body.mob #qrb{display:none}
-#nr{position:relative;z-index:1;margin-bottom:8rem}.eq{position:absolute;left:2rem;right:2rem;bottom:0;height:11rem;display:flex;align-items:flex-end}.eq i{display:block;flex:1;margin:0 .25rem;background:#ffc9d6;transform-origin:bottom}
+#nr{position:relative;z-index:1;margin-bottom:8rem}.eq{position:absolute;left:2rem;right:2rem;bottom:0;height:11rem;display:flex;align-items:flex-end}.eq i{display:block;flex:1;margin:0 .25rem;background:#f7d78f;transform-origin:bottom}
 body.phone #nr{margin-bottom:4rem}body.phone .eq{height:5rem}
 @media(prefers-reduced-motion:no-preference){.eq i{animation:eq 1s ease-in-out infinite alternate}@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}}
 #spw{position:absolute;left:0;right:0;bottom:0;height:80px;z-index:3}#vid #spw iframe{position:static;height:80px;width:100%}#err{z-index:4}
 #pic{position:absolute;left:0;right:0;top:0;bottom:80px;overflow:hidden;z-index:2;pointer-events:none}#pic img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.eq{bottom:80px;height:15rem}
+.eq{bottom:80px;height:6.5rem}#cover .ball{position:absolute;top:0;left:50%;margin-left:-6.8rem;width:13.6rem;height:16.3rem;z-index:1}
 @media(prefers-reduced-motion:no-preference){#pic img{animation:pi 7s linear both}#pic .k1{transform-origin:20% 20%}#pic .k2{transform-origin:80% 60%}@keyframes pi{0%{opacity:0;transform:scale(1)}14%{opacity:1}100%{opacity:1;transform:scale(1.16)}}}
+#start h1{font-size:3.9rem}#vinyl{right:2rem;top:0;width:31rem!important;height:37.2rem}
+h1{color:#f7d78f}#score,#code{letter-spacing:.01em}button.main{background:#f7d78f;background:linear-gradient(100deg,#e9bd62,#fff0c4 45%,#e3b04e);color:#3a0316}
+#vid{box-shadow:0 0 0 .18rem #e3b04e}.opt{border:.12rem solid #8d3a45}.opt.on{border-color:#f7d78f}
+.glit{position:fixed!important;width:auto!important;max-width:none!important;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:0}.glit i{opacity:.5;position:absolute;top:-3%;width:.6rem;height:.6rem;background:#f7d78f;border-radius:.1rem}.glit i:nth-child(3n){background:#ff5f9e;border-radius:50%}.glit i:nth-child(4n){background:#fff6e6;width:.35rem;height:.9rem}
+#start>div,#lobby>*,#game>*,#end>*{position:relative;z-index:1}#game .glit{z-index:0}
+body.dance,body.dance #game{background:#d6125f}body.dance #q{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:4.2rem;line-height:1;color:#fff6e6}
+#chal{font-size:2rem;line-height:1.2;font-weight:700;margin:0 0 1.6rem}#mem{background:#3a0316;border-radius:.9rem;padding:1.2rem 1.4rem;font-size:1.4rem}#mem b{display:block;color:#f7d78f;font-size:1.7rem;margin-bottom:.3rem;font-family:"Abril Fatface",Georgia,serif;font-weight:400}
+body.dance #right button{outline-color:#fff6e6}
+body.phone #start h1{font-size:2.35rem}body.phone #vinyl{width:14rem!important;height:16.8rem;margin-top:-1.6rem}
+@media(prefers-reduced-motion:no-preference){.glit i{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(115vh) rotate(700deg)}}
+.ball .t{animation:tw 2.4s ease-in-out infinite alternate}.ball .t2{animation-delay:-1.1s}.ball .t3{animation-delay:-1.9s}@keyframes tw{from{opacity:.55}to{opacity:1}}.ball .bell{animation:ring 1.3s ease-in-out infinite alternate}@keyframes ring{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}}
+@media(prefers-reduced-motion:reduce){.glit i{top:auto}}
 </style></head><body>
 <section id="start">
-<svg id="vinyl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="198" fill="#1d0209"/><g fill="none"><g stroke="#4a1424" stroke-width="1.5"><circle cx="200" cy="200" r="184"/><circle cx="200" cy="200" r="172"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="142"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="118"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="88"/></g><path d="M200 200L95 32A198 198 0 0 1 168 5zM200 200l105 168a198 198 0 0 1-73 27z" fill="#5b2636" opacity=".55"/><circle cx="200" cy="200" r="70" fill="#ffc9d6"/><path d="M130 200a70 70 0 0 1 140 0z" fill="#fff3e2"/><path d="M186 160v52a14 11 0 1 0 6 9v-41l28-7v31a14 11 0 1 0 6 9v-62z" fill="#8f1230"/><circle cx="200" cy="240" r="5" fill="#1d0209"/></g></svg>
-<div><h1>Caroline och hennes poler</h1>
-<p>Musikquizet där tv:n visar frågorna och alla svarar på sin egen mobil. Öppna den här sidan på tv:n och tryck på Starta quizet.</p>
+<svg id="vinyl" class="ball" viewBox="0 0 400 480" aria-hidden="true"></svg>
+<div><h1>Carolines musikquiz med sina polerz</h1>
+<p>Mellandagsfest som om det vore 2006 igen. Tv:n spelar låtarna, ni dansar och alla svarar på sin egen mobil.</p>
 <div id="host"><h2>Visa quizet på tv:n</h2><div class="lab">Antal låtar (alla önskelåtar är med från 16)</div><div class="row" id="nS"></div>
 <button class="main" id="go">Starta quizet</button> <button id="vt">Musik: Spotify</button> <button id="resume" hidden>Fortsätt förra spelet</button></div>
 <form id="join" autocomplete="off"><h2>Svara på mobilen</h2><label class="lab" for="kod">Koden från tv:n</label><div class="row"><input id="kod" inputmode="numeric" maxlength="4" placeholder="4 siffror"><button class="main">Gå med</button></div><div id="bad" role="alert"></div></form></div>
@@ -2527,6 +2540,21 @@ var qrcode = function() {
 </script>
 <script>
 (function(){
+/* Discokulan byggs av små speglar */
+(function(){
+ var C=['#f7d78f','#e3b04e','#ff8fb8','#d6125f','#fff6e6','#b8863a','#9c1546'],h='<path d="M200 0V70" stroke="#e3b04e" stroke-width="3"/><circle cx="200" cy="240" r="152" fill="#4a0a20"/>',la,lo,n=0,R=150,q=Math.PI/180;
+ function p(a,o){return(200+R*Math.cos(a*q)*Math.sin(o*q)).toFixed(1)+' '+(240-R*Math.sin(a*q)).toFixed(1)}
+ for(la=-84;la<84;la+=12)for(lo=-90;lo<90;lo+=12){n++;var k=(la*7+lo*13+n*n*5)%7;if(k<0)k+=7;h+='<path class="t t'+(n*7%3+1)+'" d="M'+p(la+1,lo+1)+'L'+p(la+1,lo+11)+'L'+p(la+11,lo+11)+'L'+p(la+11,lo+1)+'z" fill="'+C[k]+'"/>'}
+ h+='<path d="M178 74h44v24h-44z" fill="#e3b04e"/><path d="M200 74c-30-44-84-34-74-6s50 22 74 6c30-44 84-34 74-6s-50 22-74 6z" fill="#d6125f"/><path d="M200 74l-34 46 22-6 12-36 12 36 22 6z" fill="#a80d49"/><circle cx="200" cy="74" r="12" fill="#ff8fb8"/>';
+ function bell(x,y,z){return'<g transform="translate('+x+' '+y+') scale('+z+')"><g class="bell"><circle cx="0" cy="52" r="9" fill="#b8863a"/><path d="M0-6c-26 0-28 26-31 40l-9 14h80l-9-14c-3-14-5-40-31-40z" fill="#f7d78f"/><path d="M10-4c16 5 18 26 21 38l9 14H18c2-20 0-40-8-52z" fill="#e3b04e"/><circle cx="0" cy="-10" r="6" fill="none" stroke="#e3b04e" stroke-width="4"/></g></g>'}
+ function star(x,y,z){return'<path class="t t2" transform="translate('+x+' '+y+') scale('+z+')" d="M0-20L4-4 20 0 4 4 0 20-4 4-20 0-4-4z" fill="#fff6e6"/>'}
+ h+=bell(62,398,1.05)+bell(338,398,1.05)+star(120,150,1.3)+star(300,190,.9)+star(180,330,.8)+star(372,90,1)+star(30,200,.8);
+ document.getElementById('vinyl').innerHTML=h;
+ ['start','lobby','end','game'].forEach(function(id){var e=document.createElement('div'),i,x;e.className='glit';for(i=0;i<(id==='game'?16:26);i++){x=document.createElement('i');x.style.left=(i*37%100)+'%';x.style.animationDuration=(7+i*5%8)+'s';x.style.animationDelay=-(i*11%14)+'s';x.style.bottom=(i*29%95)+'%';e.appendChild(x)}var q=document.getElementById(id);q.insertBefore(e,q.firstChild)});
+})();
+/* Danspaus efter varannan låt: en utmaning per låt (index i S) och en minnesfråga */
+var DANCE=['Bilda en soul train och dansa en i taget genom rummet!','Gå runt som en ensam kung i slowmotion!','Vindmaskin! Sträck ut armarna och sjung mot stormen!','Tryckare! Bjud upp närmaste polare!','Skaka som en polaroidbild!','Kasta av dig den osynliga manteln och slå dig fri!','Stäng en osynlig dörr med stil och dansa vidare!','Hoppa jämfota tills golvet svarar!','Headbanga, men var rädda om nacken!','Bevisa att ni gör er på dansgolvet!','Alla händer i luften och hoppa på refrängen!','Aerobics från 80-talet, med stora armar!','Hoppa och skrik ut refrängen!','Dramatisk solodans med blicken i fjärran!','Luftmikrofon och allsång, hela rummet!','Robotdans med iskall blick!','Moonwalk från soffan till köket!','Paddla kanot och måla med vindens alla färger!','Vals! Bjud upp och snurra runt soffan!','Kör er bästa catwalk och posera i dörren!','Peka mot taket som i Saturday Night Fever!','Är ni människor eller dansare? Visa det!','Slingra er sakta som i en mardröm!','Öppna ett osynligt fönster och sjung ut mot natten!','Luftgitarr med benen brett isär!','Stå still, se cool ut och nicka i takt!','Vindmaskin och stora divagester!','Dramatisk paraplydans, paraply är valfritt!','Luta er mot varandra och vaja med mobilen som tändare!','Stampa, klappa och hoppa allihop!'];
+var MEM=['Vilken låt var din ringsignal?','Vad stod det i din status på MSN?','Vem skrev du sms till fast det var dyrt?','Vad hade du på dig på klassfesten?','Vilken låt spelade du sönder på mp3-spelaren?','Vem hade du på affisch på väggen?','Vad hette ditt pinsammaste användarnamn?','Vilken frisyr ångrar du mest?','Vem dansade du tryckare med?','Vilken låt fick dig alltid att springa ut på golvet?','Vad brände du på din bästa blandskiva?','Vilken parfym eller deo luktade hela skolan?','Vilken var den bästa festen det året?','Vad ljög du om för att få gå på fest?','Vem var du kär i?'];
 /* Spotifylåt per index i S. Utan inloggning spelas ett klipp på cirka 30 sekunder. */
 var SP={20:'0qp2BkreL7bxaFdc25VihQ',25:'4h1mYUrjovnMowXjXpW6BT',19:'6hs1ZCr4v4E4gX4OP4Nhkm',17:'6ufZzqmQplfDeNETpptObq',21:'1sTsuZTdANkiFd7T34H3nb',27:'5dTHtzHFPyi8TlTtzoz1J9',26:'5EQzuYfTZt7B2LqlvTF49l',29:'0nrRP2bk19rLc0orkWPQk2',24:'7esse6cP2EtzO6eCbyQGHP',28:'1jlG3KJ3gdYmhfuySFfpO1',16:'7J1uxwnxfQLu4APicE5Rnj',18:'2P9MzIjW30ZAcAyUIU0bS9',23:'4UzVcXufOhGUwF56HT7b8M',13:'3oEkrIfXfSh9zGnE7eBzSV',22:'2302lUwfZ4S4dVyPOCDFnQ',0:'2grjqo0Frpf2okIBiifQKs'};
 /* Bilder som visas i bildspelet, till exempel ['bilder/1.jpg','bilder/2.jpg'] */
@@ -2545,7 +2573,7 @@ window.onSpotifyIframeApiReady=function(a){spApi=a;if(g&&g.v===0&&g.m==='tv'&&!$
 function slides(){var e=$('pic');if(!PHOTOS.length||e.offsetParent===null)return;var i=document.createElement('img');i.alt='';i.src=PHOTOS[ph++%PHOTOS.length];i.className='k'+ph%3;i.onload=function(){e.appendChild(i);while(e.children.length>2)e.removeChild(e.firstChild)}}
 setInterval(slides,6000);
 /* Tv:n och mobilerna delar en fyrsiffrig kod. Första siffran är antal låtar, resten blandar ordningen likadant överallt. Ingen server behövs. */
-var $=function(i){return document.getElementById(i)},LEN=[8,16,24,30],WISH=17,L=1,V=0,g=null,P=[20,25,19,17,21,27,26,29,24,28,16,18,23,13,22,0,1,4,6,15,8,2,11,9,5,7,12,14,3,10],set=null,yt=null,ytReady=false,cur=-1,vi=0,AB='ABCD';
+var $=function(i){return document.getElementById(i)},LEN=[8,16,24,30],WISH=17,L=1,V=0,g=null,P=[19,0,27,16,21,28,24,20,25,22,23,17,18,26,13,29,1,4,6,15,8,2,11,9,5,7,12,14,3,10],set=null,yt=null,ytReady=false,cur=-1,vi=0,AB='ABCD';
 function size(){var w=innerWidth,h=innerHeight,tv=w>h&&w>=700&&!(g&&g.m==='mob');document.documentElement.style.fontSize=(tv?Math.min(w/80,h/45):16)+'px';document.body.className=(tv?'':'phone')+(g&&g.m==='mob'?' mob':'')}
 addEventListener('resize',size);
 function build(code){
@@ -2567,7 +2595,7 @@ $('ready').onclick=function(){g.l=0;save();show('game');cur=g.v===0?-1:cur;draw(
 $('qrb').onclick=lobby;
 function begin(state){g=state;set=build(g.c);cur=-1;size();save();if(g.m==='tv'&&g.l)return lobby();show('game');draw();if(window.ytBad&&g.m==='tv'&&$('cover').hidden)fail()}
 function total(){return set.s.length*3}
-function draw(){
+function draw(){var dn=g.m==='tv'&&!g.f&&g.d;document.body.className=document.body.className.replace(/ ?dance/,'')+(dn?' dance':'');
  var mob=g.m==='mob',f=g.f,song=f?g.i:Math.floor(g.i/3),k=g.i%3,s=S[set.s[song]],o=$('opts'),n=set.s.length;
  $('pos').textContent=(f?'Facit: låt ':'Låt ')+(song+1)+' av '+n+(f?'':', fråga '+(k+1)+' av 3');
  $('code').textContent=mob?'Kod '+g.c:f?'':'Svara på mobilen med kod '+g.c;
@@ -2577,8 +2605,8 @@ function draw(){
  else set.o[song][k].forEach(function(x,j){var on=mob&&g.a[g.i]===x,b=el(o,mob?'button':'div','opt'+(on?' on':''));el(b,'b','',AB.charAt(j));el(b,'span','',s[4][k][1][x]);if(mob){b.setAttribute('aria-pressed',on);b.onclick=function(){g.a[g.i]=x;save();draw()}}});
  var last=f?g.i===n-1:g.i===total()-1;
  $('next').textContent=f?(last?'Avsluta':'Nästa låt'):last?(mob?'Lämna in':'Visa facit'):k<2?'Nästa fråga':'Nästa låt';
- $('prev').hidden=g.i===0;$('qrb').hidden=!!f;$('note').textContent=mob?(g.a[g.i]===undefined?'Tryck på det svar du tror på':'Svaret är sparat. Du kan ändra dig.'):f?'':'När alla har svarat: tryck OK på fjärrkontrollen.';
- if(!mob){$('next').focus();if(cur!==song+(f?100:0)){cur=song+(f?100:0);vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1);if(g.v===0)spot(!g.f)}else{cover(0);video()}}$('spw').hidden=$('pic').hidden=g.v!==0;$('play').textContent=g.v===0||$('cover').hidden?'Pausa eller spela':'Spela video'}
+ if(dn){$('pos').textContent='Danspaus';$('q').textContent='Upp och dansa!';o.innerHTML='';el(o,'p','',DANCE[set.s[song]]).id='chal';var me=el(o,'div','');me.id='mem';el(me,'b','','Minns du 2006?');me.appendChild(document.createTextNode(MEM[(song+(+g.c))%MEM.length]));$('next').textContent='Nästa låt'}$('prev').hidden=g.i===0;$('qrb').hidden=!!f||dn;$('note').textContent=mob?(g.a[g.i]===undefined?'Tryck på det svar du tror på':'Svaret är sparat. Du kan ändra dig.'):f?'':'När alla har svarat: tryck OK på fjärrkontrollen.';
+ if(dn)$('note').textContent='';if(!mob){$('next').focus();if(cur!==song+(f?100:0)){cur=song+(f?100:0);vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1);if(g.v===0)spot(!g.f)}else{cover(0);video()}}$('spw').hidden=$('pic').hidden=g.v!==0;$('play').textContent=g.v===0||$('cover').hidden?'Pausa eller spela':'Spela video'}
 }
 function handin(){
  var miss=[],i;for(i=0;i<total();i++)if(g.a[i]===undefined)miss.push(i);
@@ -2591,20 +2619,21 @@ function handin(){
 }
 function score(){
  var p=0,r=$('res'),i,rows=[];for(i=0;i<total();i++){if(g.a[i]===0)p++}
- show('end');r.innerHTML='';$('re').hidden=false;$('win').textContent=p+' rätt av '+total();
+ show('end');r.innerHTML='';$('re').hidden=false;$('win').textContent=p+' rätt av '+total();el(r,'p','',p/total()>.7?'Festens dj! Du kan din musik.':p/total()>.4?'Riktig partypingla! Bra jobbat.':'Dansgolvet är din grej, och det räcker långt.');
  el(r,'p','','Visa upp poängen. Högst vinner.');
  for(i=0;i<total();i++){var s=S[set.s[Math.floor(i/3)]],q=s[4][i%3],ok=g.a[i]===0;if(i%3===0)el(r,'h2','',s[1]);var d=el(r,'div','ans');el(d,'p','',q[0]);el(d,'b',ok?'':'wrong',(ok?'Rätt: ':g.a[i]===undefined?'Inget svar':'Fel: ')+(g.a[i]===undefined?'':q[1][g.a[i]]));if(!ok)el(d,'p','','Rätt svar: '+q[1][0])}
 }
-function tvEnd(){spStop();if(yt&&yt.stopVideo)yt.stopVideo();show('end');$('re').hidden=false;$('win').textContent='Vem fick flest rätt?';$('res').innerHTML='';el($('res'),'p','','Alla trycker på Rätta mina svar på mobilen. Den som har flest rätt vinner.');$('re').focus()}
+function tvEnd(){spStop();if(yt&&yt.stopVideo)yt.stopVideo();show('end');$('re').hidden=false;$('win').textContent='Vilken partypingla vann?';$('res').innerHTML='';el($('res'),'p','','Alla trycker på Rätta mina svar på mobilen. Den som har flest rätt vinner.');$('re').focus()}
 $('next').onclick=function(){
  var mob=g.m==='mob';
  if(g.f){if(g.i===set.s.length-1)return tvEnd();g.i++}
  else if(g.i===total()-1){if(mob)return handin();g.gate=1;save();return gate()}
- else g.i++;
+ else if(!mob&&g.i%6===5&&!g.d){g.d=1;save();draw();return $('again').onclick()}
+ else{g.d=0;g.i++}
  save();draw();if(mob)scrollTo(0,0)};
 function gate(){spStop();if(yt&&yt.pauseVideo)yt.pauseVideo();show('end');$('re').hidden=true;$('win').textContent='Dags för facit';var r=$('res');r.innerHTML='';el(r,'p','','Alla trycker nu på Lämna in på mobilen. Sedan visar tv:n rätt svar, låt för låt.');
  var b=el(r,'button','main','Visa facit');b.onclick=function(){g.f=1;g.i=0;g.gate=0;save();show('game');draw()};el(r,'button','','Tillbaka till frågorna').onclick=function(){g.gate=0;save();show('game');draw()};b.focus()}
-$('prev').onclick=function(){g.i--;save();draw()};
+$('prev').onclick=function(){if(g.d)g.d=0;else g.i--;save();draw()};
 function fail(){
  var ids=S[set.s[g.f?g.i:Math.floor(g.i/3)]][0];if(ytReady&&++vi<ids.length)return video();
  var e=$('err'),a=document.createElement('a');e.innerHTML='';e.appendChild(document.createTextNode('Videon går inte att visa här. '));a.href='https://www.youtube.com/watch?v='+ids[0];a.target='_blank';a.rel='noopener';a.textContent='Öppna den på YouTube';e.appendChild(a);e.appendChild(document.createTextNode(' eller fortsätt med frågorna.'));e.hidden=false;
