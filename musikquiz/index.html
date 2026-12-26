@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
-<title>Musikquiz för finsmakare</title>
+<title>Caroline och hennes poler – musikquiz</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -82,11 +82,14 @@ body.mob #vid,body.mob #ctl{display:none}body.phone #end .ans p{max-width:none}
 #lobby{padding:2rem 5rem}#lobby h1{font-size:3.6rem}#steps{display:flex;margin:1.4rem 0}#steps>div{width:33rem;margin-right:4rem}#steps h2{font-size:2rem}#steps p{margin:.6rem 0;font-size:1.35rem}
 .qr{width:19rem;height:19rem;background:#fff;border-radius:.7rem;padding:1.2rem}.qr svg{width:100%;height:100%;display:block}
 body.phone #lobby{padding:1.6rem 1.1rem}body.phone #lobby h1{font-size:2.4rem}body.phone #steps{display:block}body.phone #steps>div{width:auto;margin:0 0 1.6rem}body.phone #steps h2{font-size:1.4rem}body.phone #steps p{font-size:1.05rem}body.mob #qrb{display:none}
+#nr{position:relative;z-index:1;margin-bottom:8rem}.eq{position:absolute;left:2rem;right:2rem;bottom:0;height:11rem;display:flex;align-items:flex-end}.eq i{display:block;flex:1;margin:0 .25rem;background:#ffc9d6;transform-origin:bottom}
+body.phone #nr{margin-bottom:4rem}body.phone .eq{height:5rem}
+@media(prefers-reduced-motion:no-preference){.eq i{animation:eq 1s ease-in-out infinite alternate}@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}}
 </style></head><body>
 <section id="start">
 <svg id="vinyl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="198" fill="#1d0209"/><g fill="none"><g stroke="#4a1424" stroke-width="1.5"><circle cx="200" cy="200" r="184"/><circle cx="200" cy="200" r="172"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="142"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="118"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="88"/></g><path d="M200 200L95 32A198 198 0 0 1 168 5zM200 200l105 168a198 198 0 0 1-73 27z" fill="#5b2636" opacity=".55"/><circle cx="200" cy="200" r="70" fill="#ffc9d6"/><path d="M130 200a70 70 0 0 1 140 0z" fill="#fff3e2"/><path d="M186 160v52a14 11 0 1 0 6 9v-41l28-7v31a14 11 0 1 0 6 9v-62z" fill="#8f1230"/><circle cx="200" cy="240" r="5" fill="#1d0209"/></g></svg>
-<div><h1>Musikquiz för finsmakare</h1>
-<p>Tv:n visar frågorna och alla svarar på sin egen mobil. Öppna den här sidan på tv:n och tryck på Starta quizet.</p>
+<div><h1>Caroline och hennes poler</h1>
+<p>Musikquizet där tv:n visar frågorna och alla svarar på sin egen mobil. Öppna den här sidan på tv:n och tryck på Starta quizet.</p>
 <div id="host"><h2>Visa quizet på tv:n</h2><div class="lab">Antal låtar (alla önskelåtar är med från 16)</div><div class="row" id="nS"></div>
 <button class="main" id="go">Starta quizet</button> <button id="vt">Musik: Spotify</button> <button id="resume" hidden>Fortsätt förra spelet</button></div>
 <form id="join" autocomplete="off"><h2>Svara på mobilen</h2><label class="lab" for="kod">Koden från tv:n</label><div class="row"><input id="kod" inputmode="numeric" maxlength="4" placeholder="4 siffror"><button class="main">Gå med</button></div><div id="bad" role="alert"></div></form></div>
@@ -2588,7 +2591,7 @@ function fail(){
  var ids=S[set.s[g.f?g.i:Math.floor(g.i/3)]][0];if(ytReady&&++vi<ids.length)return video();
  var e=$('err'),a=document.createElement('a');e.innerHTML='';e.appendChild(document.createTextNode('Videon går inte att visa här. '));a.href='https://www.youtube.com/watch?v='+ids[0];a.target='_blank';a.rel='noopener';a.textContent='Öppna den på YouTube';e.appendChild(a);e.appendChild(document.createTextNode(' eller fortsätt med frågorna.'));e.hidden=false;
 }
-function cover(on){var c=$('cover');if(on&&!c.firstChild){var v=$('vinyl').cloneNode(true);v.removeAttribute('id');c.appendChild(v)}if(on&&!$('nr'))el(c,'div','','').id='nr';if(on){$('nr').textContent=g.v===0?'Spela nummer '+(g.f?g.i+1:Math.floor(g.i/3)+1)+' i spellistan':'';c.firstChild.style.display=g.v===0?'none':''}c.hidden=!on}
+function cover(on){var c=$('cover');if(on&&!c.firstChild){var v=$('vinyl').cloneNode(true);v.removeAttribute('id');c.appendChild(v)}if(on&&!$('nr')){el(c,'div','','').id='nr';var e=el(c,'div','eq');for(var i=0;i<24;i++){var b=el(e,'i');b.style.height=(25+(i*37)%70)+'%';b.style.animationDuration=(.7+(i*13%9)/10)+'s'}}if(on){$('nr').textContent=g.v===0?'Spela nummer '+(g.f?g.i+1:Math.floor(g.i/3)+1)+' i spellistan':'';c.firstChild.style.display=g.v===0?'none':'';c.lastChild.style.display=g.v===0?'':'none'}c.hidden=!on}
 function vid(){return S[set.s[g.f?g.i:Math.floor(g.i/3)]][0][vi]}
 function video(){
  $('err').hidden=true;if(!ytReady)return;
