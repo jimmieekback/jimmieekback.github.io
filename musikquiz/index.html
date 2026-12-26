@@ -2553,14 +2553,23 @@ var qrcode = function() {
  ['start','lobby','end','game'].forEach(function(id){var e=document.createElement('div'),i,x;e.className='glit';for(i=0;i<(id==='game'?16:26);i++){x=document.createElement('i');x.style.left=(i*37%100)+'%';x.style.animationDuration=(7+i*5%8)+'s';x.style.animationDelay=-(i*11%14)+'s';x.style.bottom=(i*29%95)+'%';e.appendChild(x)}var q=document.getElementById(id);q.insertBefore(e,q.firstChild)});
 })();
 /* Danspaus efter varannan låt: en utmaning per låt (index i S) och en minnesfråga */
-var DANCE=['Bilda en soul train och dansa en i taget genom rummet!','Gå runt som en ensam kung i slowmotion!','Vindmaskin! Sträck ut armarna och sjung mot stormen!','Tryckare! Bjud upp närmaste polare!','Skaka som en polaroidbild!','Kasta av dig den osynliga manteln och slå dig fri!','Stäng en osynlig dörr med stil och dansa vidare!','Hoppa jämfota tills golvet svarar!','Headbanga, men var rädda om nacken!','Bevisa att ni gör er på dansgolvet!','Alla händer i luften och hoppa på refrängen!','Aerobics från 80-talet, med stora armar!','Hoppa och skrik ut refrängen!','Dramatisk solodans med blicken i fjärran!','Luftmikrofon och allsång, hela rummet!','Robotdans med iskall blick!','Moonwalk från soffan till köket!','Paddla kanot och måla med vindens alla färger!','Vals! Bjud upp och snurra runt soffan!','Kör er bästa catwalk och posera i dörren!','Peka mot taket som i Saturday Night Fever!','Är ni människor eller dansare? Visa det!','Slingra er sakta som i en mardröm!','Öppna ett osynligt fönster och sjung ut mot natten!','Luftgitarr med benen brett isär!','Stå still, se cool ut och nicka i takt!','Vindmaskin och stora divagester!','Dramatisk paraplydans, paraply är valfritt!','Luta er mot varandra och vaja med mobilen som tändare!','Stampa, klappa och hoppa allihop!'];
+/* Danslåtar: titel, artist, Spotify, YouTube, utmaning */
+var DT=[['Hips Don’t Lie','Shakira','3ZFTkvIE7kyPt6Nu3PEa7V','DUT5rEU6pqM','Skaka höfterna som Shakira, hela vägen ner mot golvet!'],
+['Boten Anna','Basshunter','3N9huFk2IceMSlKoZLaUsv','RYQUsp-jxDQ','Händerna i taket och hoppa som på skoldiscot!'],
+['SexyBack','Justin Timberlake','0O45fw2L5vsWpdsOdXwNAR','3gOHvDP_vCs','Gå din coolaste gång tvärs över golvet, en i taget!'],
+['Crazy in Love','Beyoncé','5IVuqXILoxVWvWEPm82Jxr','ViwtNLUqkMY','Catwalk in på golvet och skaka loss på refrängen!'],
+['Hung Up','Madonna','3850dYVgOFIXJh5U4BFEWH','EDwb9jOVRtU','Aerobics i rosa trikå, med stora armar!'],
+['Yeah!','Usher','5rb9QrpfcKFHM1EUbSIurX','GxBSyx85Kp8','Visa ert bästa move från klassfesten!'],
+['Promiscuous','Nelly Furtado och Timbaland','2gam98EZKrF9XuOkU13ApN','0J3vgcE5i2o','Dansa två och två och härma varandras rörelser!'],
+['Don’t Cha','The Pussycat Dolls','43S3OiJfUyM0K2htdfoMWq','YNSxNsr4wmA','Posera som en popgrupp och håll posen i refrängen!']];
+function dt(){return g&&g.m==='tv'&&g.d&&!g.f?DT[Math.floor(g.i/6)%DT.length]:null}
 var MEM=['Vilken låt var din ringsignal?','Vad stod det i din status på MSN?','Vem skrev du sms till fast det var dyrt?','Vad hade du på dig på klassfesten?','Vilken låt spelade du sönder på mp3-spelaren?','Vem hade du på affisch på väggen?','Vad hette ditt pinsammaste användarnamn?','Vilken frisyr ångrar du mest?','Vem dansade du tryckare med?','Vilken låt fick dig alltid att springa ut på golvet?','Vad brände du på din bästa blandskiva?','Vilken parfym eller deo luktade hela skolan?','Vilken var den bästa festen det året?','Vad ljög du om för att få gå på fest?','Vem var du kär i?'];
 /* Spotifylåt per index i S. Utan inloggning spelas ett klipp på cirka 30 sekunder. */
 var SP={20:'0qp2BkreL7bxaFdc25VihQ',25:'4h1mYUrjovnMowXjXpW6BT',19:'6hs1ZCr4v4E4gX4OP4Nhkm',17:'6ufZzqmQplfDeNETpptObq',21:'1sTsuZTdANkiFd7T34H3nb',27:'5dTHtzHFPyi8TlTtzoz1J9',26:'5EQzuYfTZt7B2LqlvTF49l',29:'0nrRP2bk19rLc0orkWPQk2',24:'7esse6cP2EtzO6eCbyQGHP',28:'1jlG3KJ3gdYmhfuySFfpO1',16:'7J1uxwnxfQLu4APicE5Rnj',18:'2P9MzIjW30ZAcAyUIU0bS9',23:'4UzVcXufOhGUwF56HT7b8M',13:'3oEkrIfXfSh9zGnE7eBzSV',22:'2302lUwfZ4S4dVyPOCDFnQ',0:'2grjqo0Frpf2okIBiifQKs'};
 /* Bilder som visas i bildspelet, till exempel ['bilder/1.jpg','bilder/2.jpg'] */
 var PHOTOS=[];
 var spApi=null,spC=null,spBad=0,ph=0;
-function spUri(){return'spotify:track:'+SP[set.s[g.f?g.i:Math.floor(g.i/3)]]}
+function spUri(){return'spotify:track:'+(dt()?dt()[2]:SP[set.s[g.f?g.i:Math.floor(g.i/3)]])}
 function spot(play){
  $('spw').hidden=false;$('err').hidden=true;if(spBad)return spFail();if(!spApi)return;
  if(spC){spC.loadUri(spUri());if(play)spC.play();return}
@@ -2605,8 +2614,8 @@ function draw(){var dn=g.m==='tv'&&!g.f&&g.d;document.body.className=document.bo
  else set.o[song][k].forEach(function(x,j){var on=mob&&g.a[g.i]===x,b=el(o,mob?'button':'div','opt'+(on?' on':''));el(b,'b','',AB.charAt(j));el(b,'span','',s[4][k][1][x]);if(mob){b.setAttribute('aria-pressed',on);b.onclick=function(){g.a[g.i]=x;save();draw()}}});
  var last=f?g.i===n-1:g.i===total()-1;
  $('next').textContent=f?(last?'Avsluta':'Nästa låt'):last?(mob?'Lämna in':'Visa facit'):k<2?'Nästa fråga':'Nästa låt';
- if(dn){$('pos').textContent='Danspaus';$('q').textContent='Upp och dansa!';o.innerHTML='';el(o,'p','',DANCE[set.s[song]]).id='chal';var me=el(o,'div','');me.id='mem';el(me,'b','','Minns du 2006?');me.appendChild(document.createTextNode(MEM[(song+(+g.c))%MEM.length]));$('next').textContent='Nästa låt'}$('prev').hidden=g.i===0;$('qrb').hidden=!!f||dn;$('note').textContent=mob?(g.a[g.i]===undefined?'Tryck på det svar du tror på':'Svaret är sparat. Du kan ändra dig.'):f?'':'När alla har svarat: tryck OK på fjärrkontrollen.';
- if(dn)$('note').textContent='';if(!mob){$('next').focus();if(cur!==song+(f?100:0)){cur=song+(f?100:0);vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1);if(g.v===0)spot(!g.f)}else{cover(0);video()}}$('spw').hidden=$('pic').hidden=g.v!==0;$('play').textContent=g.v===0||$('cover').hidden?'Pausa eller spela':'Spela video'}
+ if(dn){$('pos').textContent='Danspaus';$('q').textContent='Upp och dansa!';o.innerHTML='';el(o,'p','',dt()[4]).id='chal';$('song').textContent=dt()[0];$('art').textContent=dt()[1]+' · Danslåt';var me=el(o,'div','');me.id='mem';el(me,'b','','Minns du 2006?');me.appendChild(document.createTextNode(MEM[(song+(+g.c))%MEM.length]));$('next').textContent='Nästa låt'}$('prev').hidden=g.i===0;$('qrb').hidden=!!f||dn;$('note').textContent=mob?(g.a[g.i]===undefined?'Tryck på det svar du tror på':'Svaret är sparat. Du kan ändra dig.'):f?'':'När alla har svarat: tryck OK på fjärrkontrollen.';
+ if(dn)$('note').textContent='';if(!mob){$('next').focus();if(cur!==(dn?200+g.i:song+(f?100:0))){cur=(dn?200+g.i:song+(f?100:0));vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1);if(g.v===0)spot(!g.f)}else{cover(0);video()}}$('spw').hidden=$('pic').hidden=g.v!==0;$('play').textContent=g.v===0||$('cover').hidden?'Pausa eller spela':'Spela video'}
 }
 function handin(){
  var miss=[],i;for(i=0;i<total();i++)if(g.a[i]===undefined)miss.push(i);
@@ -2628,18 +2637,18 @@ $('next').onclick=function(){
  var mob=g.m==='mob';
  if(g.f){if(g.i===set.s.length-1)return tvEnd();g.i++}
  else if(g.i===total()-1){if(mob)return handin();g.gate=1;save();return gate()}
- else if(!mob&&g.i%6===5&&!g.d){g.d=1;save();draw();return $('again').onclick()}
+ else if(!mob&&g.i%6===5&&!g.d){g.d=1;save();return draw()}
  else{g.d=0;g.i++}
  save();draw();if(mob)scrollTo(0,0)};
 function gate(){spStop();if(yt&&yt.pauseVideo)yt.pauseVideo();show('end');$('re').hidden=true;$('win').textContent='Dags för facit';var r=$('res');r.innerHTML='';el(r,'p','','Alla trycker nu på Lämna in på mobilen. Sedan visar tv:n rätt svar, låt för låt.');
  var b=el(r,'button','main','Visa facit');b.onclick=function(){g.f=1;g.i=0;g.gate=0;save();show('game');draw()};el(r,'button','','Tillbaka till frågorna').onclick=function(){g.gate=0;save();show('game');draw()};b.focus()}
 $('prev').onclick=function(){if(g.d)g.d=0;else g.i--;save();draw()};
 function fail(){
- var ids=S[set.s[g.f?g.i:Math.floor(g.i/3)]][0];if(ytReady&&++vi<ids.length)return video();
+ var ids=dt()?[dt()[3]]:S[set.s[g.f?g.i:Math.floor(g.i/3)]][0];if(ytReady&&++vi<ids.length)return video();
  var e=$('err'),a=document.createElement('a');e.innerHTML='';e.appendChild(document.createTextNode('Videon går inte att visa här. '));a.href='https://www.youtube.com/watch?v='+ids[0];a.target='_blank';a.rel='noopener';a.textContent='Öppna den på YouTube';e.appendChild(a);e.appendChild(document.createTextNode(' eller fortsätt med frågorna.'));e.hidden=false;
 }
 function cover(on){var c=$('cover');if(on&&!c.firstChild){var v=$('vinyl').cloneNode(true);v.removeAttribute('id');c.appendChild(v)}if(on&&!$('nr')){el(c,'div','','').id='nr';var e=el(c,'div','eq');for(var i=0;i<24;i++){var b=el(e,'i');b.style.height=(25+(i*37)%70)+'%';b.style.animationDuration=(.7+(i*13%9)/10)+'s'}}if(on){$('nr').textContent='';if(g.v===0&&PHOTOS.length&&!$('pic').firstChild)setTimeout(slides,0);c.firstChild.style.display=g.v===0?'none':'';c.lastChild.style.display=g.v===0?'':'none'}c.hidden=!on}
-function vid(){return S[set.s[g.f?g.i:Math.floor(g.i/3)]][0][vi]}
+function vid(){return dt()?dt()[3]:S[set.s[g.f?g.i:Math.floor(g.i/3)]][0][vi]}
 function video(){
  $('err').hidden=true;if(!ytReady)return;
  if(yt){if(yt.loadVideoById)yt.loadVideoById(vid());return}
