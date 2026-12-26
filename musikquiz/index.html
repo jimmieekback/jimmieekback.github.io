@@ -85,6 +85,10 @@ body.phone #lobby{padding:1.6rem 1.1rem}body.phone #lobby h1{font-size:2.4rem}bo
 #nr{position:relative;z-index:1;margin-bottom:8rem}.eq{position:absolute;left:2rem;right:2rem;bottom:0;height:11rem;display:flex;align-items:flex-end}.eq i{display:block;flex:1;margin:0 .25rem;background:#ffc9d6;transform-origin:bottom}
 body.phone #nr{margin-bottom:4rem}body.phone .eq{height:5rem}
 @media(prefers-reduced-motion:no-preference){.eq i{animation:eq 1s ease-in-out infinite alternate}@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}}
+#spw{position:absolute;left:0;right:0;bottom:0;height:80px;z-index:3}#vid #spw iframe{position:static;height:80px;width:100%}#err{z-index:4}
+#pic{position:absolute;left:0;right:0;top:0;bottom:80px;overflow:hidden;z-index:2;pointer-events:none}#pic img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.eq{bottom:80px;height:15rem}
+@media(prefers-reduced-motion:no-preference){#pic img{animation:pi 7s linear both}#pic .k1{transform-origin:20% 20%}#pic .k2{transform-origin:80% 60%}@keyframes pi{0%{opacity:0;transform:scale(1)}14%{opacity:1}100%{opacity:1;transform:scale(1.16)}}}
 </style></head><body>
 <section id="start">
 <svg id="vinyl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="198" fill="#1d0209"/><g fill="none"><g stroke="#4a1424" stroke-width="1.5"><circle cx="200" cy="200" r="184"/><circle cx="200" cy="200" r="172"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="142"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="118"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="88"/></g><path d="M200 200L95 32A198 198 0 0 1 168 5zM200 200l105 168a198 198 0 0 1-73 27z" fill="#5b2636" opacity=".55"/><circle cx="200" cy="200" r="70" fill="#ffc9d6"/><path d="M130 200a70 70 0 0 1 140 0z" fill="#fff3e2"/><path d="M186 160v52a14 11 0 1 0 6 9v-41l28-7v31a14 11 0 1 0 6 9v-62z" fill="#8f1230"/><circle cx="200" cy="240" r="5" fill="#1d0209"/></g></svg>
@@ -95,10 +99,10 @@ body.phone #nr{margin-bottom:4rem}body.phone .eq{height:5rem}
 <form id="join" autocomplete="off"><h2>Svara på mobilen</h2><label class="lab" for="kod">Koden från tv:n</label><div class="row"><input id="kod" inputmode="numeric" maxlength="4" placeholder="4 siffror"><button class="main">Gå med</button></div><div id="bad" role="alert"></div></form></div>
 </section>
 <section id="lobby" hidden><h1>Gör så här</h1><div id="steps"><div><h2>Gå med på mobilen</h2><p>Öppna kameran och rikta den mot koden. Tryck på länken som dyker upp. Alla gör likadant.</p><div class="qr" id="qj"></div><p>Går det inte? Öppna <b>jimmieekback.github.io</b> på mobilen och skriv <b id="lc"></b></p></div>
-<div id="ls"><h2>Starta musiken</h2><p id="lt"></p><div class="qr" id="ql"></div></div></div><button class="main" id="ready">Alla är med, börja</button></section>
+<div><h2>Så spelar ni</h2><p>Musiken startar på tv:n. Startar den inte, välj Pausa eller spela.</p><p>Varje låt har tre frågor. Alla svarar på sin egen mobil.</p><p>När alla har svarat trycker en person på OK på fjärrkontrollen.</p><p>Rätt svar visas först när hela quizet är slut.</p></div></div><button class="main" id="ready">Alla är med, börja</button></section>
 <section id="game" hidden>
 <div id="top"><div id="pos"></div><div id="code"></div></div>
-<div id="mid"><div id="left"><div id="vid"><div id="yt"></div><div id="err" hidden></div><div id="cover" hidden></div></div>
+<div id="mid"><div id="left"><div id="vid"><div id="yt"></div><div id="err" hidden></div><div id="cover" hidden></div><div id="pic"></div><div id="spw" hidden><div id="sp"></div></div></div>
 <h2 id="song"></h2><div id="art"></div>
 <div id="ctl"><button id="play">Pausa eller spela</button><button id="again">Från början</button></div></div>
 <div id="right"><h2 id="q"></h2><div id="opts"></div><div id="note"></div><div id="nav"><button class="main" id="next"></button><button id="prev">Tillbaka</button><button id="qrb">QR-kod</button></div></div></div>
@@ -2523,8 +2527,23 @@ var qrcode = function() {
 </script>
 <script>
 (function(){
-/* Klistra in länken till spellistan här, så visas en QR-kod för den. */
-var LIST='';
+/* Spotifylåt per index i S. Utan inloggning spelas ett klipp på cirka 30 sekunder. */
+var SP={20:'0qp2BkreL7bxaFdc25VihQ',25:'4h1mYUrjovnMowXjXpW6BT',19:'6hs1ZCr4v4E4gX4OP4Nhkm',17:'6ufZzqmQplfDeNETpptObq',21:'1sTsuZTdANkiFd7T34H3nb',27:'5dTHtzHFPyi8TlTtzoz1J9',26:'5EQzuYfTZt7B2LqlvTF49l',29:'0nrRP2bk19rLc0orkWPQk2',24:'7esse6cP2EtzO6eCbyQGHP',28:'1jlG3KJ3gdYmhfuySFfpO1',16:'7J1uxwnxfQLu4APicE5Rnj',18:'2P9MzIjW30ZAcAyUIU0bS9',23:'4UzVcXufOhGUwF56HT7b8M',13:'3oEkrIfXfSh9zGnE7eBzSV',22:'2302lUwfZ4S4dVyPOCDFnQ',0:'2grjqo0Frpf2okIBiifQKs'};
+/* Bilder som visas i bildspelet, till exempel ['bilder/1.jpg','bilder/2.jpg'] */
+var PHOTOS=[];
+var spApi=null,spC=null,spBad=0,ph=0;
+function spUri(){return'spotify:track:'+SP[set.s[g.f?g.i:Math.floor(g.i/3)]]}
+function spot(play){
+ $('spw').hidden=false;$('err').hidden=true;if(spBad)return spFail();if(!spApi)return;
+ if(spC){spC.loadUri(spUri());if(play)spC.play();return}
+ spApi.createController($('sp'),{uri:spUri(),width:'100%',height:80},function(c){spC=c;var first=play;c.addListener('ready',function(){var f=$('spw').querySelector('iframe');if(f)f.tabIndex=-1;if(first){first=0;c.play()}})});
+}
+function spStop(){if(spC)spC.pause()}
+function spFail(){spBad=1;var e=$('err');e.textContent='Musiken från Spotify går inte att spela här. Börja om och byt till YouTube på startsidan, eller spela låten på en mobil.';e.hidden=false}
+window.onSpotifyIframeApiReady=function(a){spApi=a;if(g&&g.v===0&&g.m==='tv'&&!$('game').hidden)spot(!g.f)};
+(function(){var x=document.createElement('script');x.src='https://open.spotify.com/embed/iframe-api/v1';x.onerror=function(){spBad=1;if(g&&g.v===0&&g.m==='tv'&&!$('game').hidden)spFail()};document.head.appendChild(x)})();
+function slides(){var e=$('pic');if(!PHOTOS.length||e.offsetParent===null)return;var i=document.createElement('img');i.alt='';i.src=PHOTOS[ph++%PHOTOS.length];i.className='k'+ph%3;i.onload=function(){e.appendChild(i);while(e.children.length>2)e.removeChild(e.firstChild)}}
+setInterval(slides,6000);
 /* Tv:n och mobilerna delar en fyrsiffrig kod. Första siffran är antal låtar, resten blandar ordningen likadant överallt. Ingen server behövs. */
 var $=function(i){return document.getElementById(i)},LEN=[8,16,24,30],WISH=17,L=1,V=0,g=null,P=[20,25,19,17,21,27,26,29,24,28,16,18,23,13,22,0,1,4,6,15,8,2,11,9,5,7,12,14,3,10],set=null,yt=null,ytReady=false,cur=-1,vi=0,AB='ABCD';
 function size(){var w=innerWidth,h=innerHeight,tv=w>h&&w>=700&&!(g&&g.m==='mob');document.documentElement.style.fontSize=(tv?Math.min(w/80,h/45):16)+'px';document.body.className=(tv?'':'phone')+(g&&g.m==='mob'?' mob':'')}
@@ -2541,10 +2560,9 @@ function save(){try{localStorage.setItem('quiz3',JSON.stringify(g))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('quiz3'))}catch(e){return null}}
 function show(id){['start','lobby','game','end'].forEach(function(x){$(x).hidden=x!==id});scrollTo(0,0)}
 function el(p,tag,cls,t){var e=document.createElement(tag);if(cls)e.className=cls;if(t!=null)e.textContent=t;p.appendChild(e);return e}
-function lens(foc){$('nS').innerHTML='';LEN.forEach(function(n,i){var b=el($('nS'),'button',i===L?'on':'',n+' låtar');b.setAttribute('aria-pressed',i===L);b.onclick=function(){L=i;lens(1)};if(foc&&i===L)b.focus()})}
+function lens(foc){if(!V&&L>1)L=1;$('nS').innerHTML='';LEN.forEach(function(n,i){if(!V&&i>1)return;var b=el($('nS'),'button',i===L?'on':'',n+' låtar');b.setAttribute('aria-pressed',i===L);b.onclick=function(){L=i;lens(1)};if(foc&&i===L)b.focus()})}
 function qr(id,t){var q=qrcode(0,'M'),n,x,y,d='';q.addData(t);q.make();n=q.getModuleCount();for(y=0;y<n;y++)for(x=0;x<n;x++)if(q.isDark(y,x))d+='M'+x+' '+y+'h1v1h-1z';$(id).innerHTML='<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" role="img" aria-label="QR-kod"><path d="'+d+'"/></svg>'}
-function lobby(){if(yt&&yt.pauseVideo)yt.pauseVideo();qr('qj',location.href.split('#')[0]+'#'+g.c);$('lc').textContent=g.c;$('ls').hidden=g.v!==0;$('ql').hidden=!LIST;
- $('lt').textContent=LIST?'En person skannar den här koden, öppnar spellistan i Spotify och spelar låt 1. Stäng av blandad ordning.':'En person öppnar spellistan i Spotify och spelar låt 1. Stäng av blandad ordning.';if(LIST)qr('ql',LIST);g.l=1;save();show('lobby');$('ready').focus()}
+function lobby(){spStop();if(yt&&yt.pauseVideo)yt.pauseVideo();qr('qj',location.href.split('#')[0]+'#'+g.c);$('lc').textContent=g.c;g.l=1;save();show('lobby');$('ready').focus()}
 $('ready').onclick=function(){g.l=0;save();show('game');cur=g.v===0?-1:cur;draw();if(cur!==-1&&yt&&yt.playVideo&&g.v!==0)yt.playVideo()};
 $('qrb').onclick=lobby;
 function begin(state){g=state;set=build(g.c);cur=-1;size();save();if(g.m==='tv'&&g.l)return lobby();show('game');draw();if(window.ytBad&&g.m==='tv'&&$('cover').hidden)fail()}
@@ -2559,8 +2577,8 @@ function draw(){
  else set.o[song][k].forEach(function(x,j){var on=mob&&g.a[g.i]===x,b=el(o,mob?'button':'div','opt'+(on?' on':''));el(b,'b','',AB.charAt(j));el(b,'span','',s[4][k][1][x]);if(mob){b.setAttribute('aria-pressed',on);b.onclick=function(){g.a[g.i]=x;save();draw()}}});
  var last=f?g.i===n-1:g.i===total()-1;
  $('next').textContent=f?(last?'Avsluta':'Nästa låt'):last?(mob?'Lämna in':'Visa facit'):k<2?'Nästa fråga':'Nästa låt';
- $('prev').hidden=g.i===0;$('qrb').hidden=!!f;$('note').textContent=mob?(g.a[g.i]===undefined?'Tryck på det svar du tror på':'Svaret är sparat. Du kan ändra dig.'):f?'':k===2?'När alla har svarat: byt låt och tryck OK på fjärrkontrollen.':'När alla har svarat: tryck OK på fjärrkontrollen.';if(!mob&&!f&&k===2&&(last||g.v!==0))$('note').textContent='När alla har svarat: tryck OK på fjärrkontrollen.';
- if(!mob){$('next').focus();if(cur!==song+(f?100:0)){cur=song+(f?100:0);vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1)}else{cover(0);video()}}$('play').textContent=$('cover').hidden?'Pausa eller spela':'Spela video';$('ctl').hidden=g.v===0}
+ $('prev').hidden=g.i===0;$('qrb').hidden=!!f;$('note').textContent=mob?(g.a[g.i]===undefined?'Tryck på det svar du tror på':'Svaret är sparat. Du kan ändra dig.'):f?'':'När alla har svarat: tryck OK på fjärrkontrollen.';
+ if(!mob){$('next').focus();if(cur!==song+(f?100:0)){cur=song+(f?100:0);vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1);if(g.v===0)spot(!g.f)}else{cover(0);video()}}$('spw').hidden=$('pic').hidden=g.v!==0;$('play').textContent=g.v===0||$('cover').hidden?'Pausa eller spela':'Spela video'}
 }
 function handin(){
  var miss=[],i;for(i=0;i<total();i++)if(g.a[i]===undefined)miss.push(i);
@@ -2577,21 +2595,21 @@ function score(){
  el(r,'p','','Visa upp poängen. Högst vinner.');
  for(i=0;i<total();i++){var s=S[set.s[Math.floor(i/3)]],q=s[4][i%3],ok=g.a[i]===0;if(i%3===0)el(r,'h2','',s[1]);var d=el(r,'div','ans');el(d,'p','',q[0]);el(d,'b',ok?'':'wrong',(ok?'Rätt: ':g.a[i]===undefined?'Inget svar':'Fel: ')+(g.a[i]===undefined?'':q[1][g.a[i]]));if(!ok)el(d,'p','','Rätt svar: '+q[1][0])}
 }
-function tvEnd(){if(yt&&yt.stopVideo)yt.stopVideo();show('end');$('re').hidden=false;$('win').textContent='Vem fick flest rätt?';$('res').innerHTML='';el($('res'),'p','','Alla trycker på Rätta mina svar på mobilen. Den som har flest rätt vinner.');$('re').focus()}
+function tvEnd(){spStop();if(yt&&yt.stopVideo)yt.stopVideo();show('end');$('re').hidden=false;$('win').textContent='Vem fick flest rätt?';$('res').innerHTML='';el($('res'),'p','','Alla trycker på Rätta mina svar på mobilen. Den som har flest rätt vinner.');$('re').focus()}
 $('next').onclick=function(){
  var mob=g.m==='mob';
  if(g.f){if(g.i===set.s.length-1)return tvEnd();g.i++}
  else if(g.i===total()-1){if(mob)return handin();g.gate=1;save();return gate()}
  else g.i++;
  save();draw();if(mob)scrollTo(0,0)};
-function gate(){if(yt&&yt.pauseVideo)yt.pauseVideo();show('end');$('re').hidden=true;$('win').textContent='Dags för facit';var r=$('res');r.innerHTML='';el(r,'p','','Alla trycker nu på Lämna in på mobilen. Sedan visar tv:n rätt svar, låt för låt.');
+function gate(){spStop();if(yt&&yt.pauseVideo)yt.pauseVideo();show('end');$('re').hidden=true;$('win').textContent='Dags för facit';var r=$('res');r.innerHTML='';el(r,'p','','Alla trycker nu på Lämna in på mobilen. Sedan visar tv:n rätt svar, låt för låt.');
  var b=el(r,'button','main','Visa facit');b.onclick=function(){g.f=1;g.i=0;g.gate=0;save();show('game');draw()};el(r,'button','','Tillbaka till frågorna').onclick=function(){g.gate=0;save();show('game');draw()};b.focus()}
 $('prev').onclick=function(){g.i--;save();draw()};
 function fail(){
  var ids=S[set.s[g.f?g.i:Math.floor(g.i/3)]][0];if(ytReady&&++vi<ids.length)return video();
  var e=$('err'),a=document.createElement('a');e.innerHTML='';e.appendChild(document.createTextNode('Videon går inte att visa här. '));a.href='https://www.youtube.com/watch?v='+ids[0];a.target='_blank';a.rel='noopener';a.textContent='Öppna den på YouTube';e.appendChild(a);e.appendChild(document.createTextNode(' eller fortsätt med frågorna.'));e.hidden=false;
 }
-function cover(on){var c=$('cover');if(on&&!c.firstChild){var v=$('vinyl').cloneNode(true);v.removeAttribute('id');c.appendChild(v)}if(on&&!$('nr')){el(c,'div','','').id='nr';var e=el(c,'div','eq');for(var i=0;i<24;i++){var b=el(e,'i');b.style.height=(25+(i*37)%70)+'%';b.style.animationDuration=(.7+(i*13%9)/10)+'s'}}if(on){$('nr').textContent=g.v===0?'Spela nummer '+(g.f?g.i+1:Math.floor(g.i/3)+1)+' i spellistan':'';c.firstChild.style.display=g.v===0?'none':'';c.lastChild.style.display=g.v===0?'':'none'}c.hidden=!on}
+function cover(on){var c=$('cover');if(on&&!c.firstChild){var v=$('vinyl').cloneNode(true);v.removeAttribute('id');c.appendChild(v)}if(on&&!$('nr')){el(c,'div','','').id='nr';var e=el(c,'div','eq');for(var i=0;i<24;i++){var b=el(e,'i');b.style.height=(25+(i*37)%70)+'%';b.style.animationDuration=(.7+(i*13%9)/10)+'s'}}if(on){$('nr').textContent='';if(g.v===0&&PHOTOS.length&&!$('pic').firstChild)setTimeout(slides,0);c.firstChild.style.display=g.v===0?'none':'';c.lastChild.style.display=g.v===0?'':'none'}c.hidden=!on}
 function vid(){return S[set.s[g.f?g.i:Math.floor(g.i/3)]][0][vi]}
 function video(){
  $('err').hidden=true;if(!ytReady)return;
@@ -2602,13 +2620,13 @@ function video(){
 window.onYouTubeIframeAPIReady=function(){ytReady=true;if(g&&g.m==='tv'&&!$('game').hidden&&$('cover').hidden)video()};
 var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=function(){window.ytBad=true;if(g&&g.m==='tv'&&!$('game').hidden&&$('cover').hidden)fail()};document.head.appendChild(sc);
 $('go').onclick=function(){begin({m:'tv',c:(L+(V?1:5))+('00'+Math.floor(Math.random()*1000)).slice(-3),i:0,f:0,v:V,l:1,a:{}})};
-$('vt').onclick=function(){V=V?0:1;$('vt').textContent=V?'Musik: YouTube (kan ha reklam)':'Musik: Spotify'};
+$('vt').onclick=function(){V=V?0:1;$('vt').textContent=V?'Musik: YouTube (kan ha reklam)':'Musik: Spotify';lens()};
 $('join').onsubmit=function(e){e.preventDefault();var c=$('kod').value.replace(/\s/g,'');if(!valid(c)){$('bad').textContent='Koden har fyra siffror och står högst upp på tv:n.';return}
  $('kod').blur();join(c)};
 function join(c){var o=load();if(o&&o.m==='mob'&&o.c===c&&o.f){g=o;set=build(c);size();return score()}begin(o&&o.m==='mob'&&o.c===c&&!o.f?o:{m:'mob',c:c,i:0,f:0,a:{}})};
 $('re').onclick=function(){if(location.hash)history.replaceState(null,'',location.pathname);try{localStorage.removeItem('quiz3')}catch(e){}g=null;size();lens();$('resume').hidden=true;$('kod').value='';show('start')};
-$('play').onclick=function(){if(!$('cover').hidden){cover(0);vi=0;$('play').textContent='Pausa eller spela';if(window.ytBad)fail();else video();return}if(yt&&yt.getPlayerState)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
-$('again').onclick=function(){if(yt&&yt.seekTo){yt.seekTo(0,true);yt.playVideo()}};
+$('play').onclick=function(){if(g.v===0){if(spC)spC.togglePlay();return}if(!$('cover').hidden){cover(0);vi=0;$('play').textContent='Pausa eller spela';if(window.ytBad)fail();else video();return}if(yt&&yt.getPlayerState)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
+$('again').onclick=function(){if(g.v===0){if(spC){spC.loadUri(spUri());spC.play()}return}if(yt&&yt.seekTo){yt.seekTo(0,true);yt.playVideo()}};
 var old=load();if(old&&valid(old.c)){$('resume').hidden=false;$('resume').onclick=function(){if(old.m==='mob'&&old.f){g=old;set=build(g.c);size();score()}else{begin(old);if(old.gate)gate()}}}
 function hash(){var c=location.hash.slice(1);if(valid(c)&&!(g&&g.m==='mob'&&g.c===c))join(c)}
 size();lens();addEventListener('hashchange',hash);if(valid(location.hash.slice(1)))hash();else if(!document.body.className)$('go').focus();
