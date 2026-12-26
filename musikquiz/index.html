@@ -102,17 +102,18 @@ body.phone #start h1{font-size:2.35rem}body.phone #vinyl{width:14rem!important;h
 @media(prefers-reduced-motion:no-preference){.glit i{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(115vh) rotate(700deg)}}
 .ball .t{animation:tw 2.4s ease-in-out infinite alternate}.ball .t2{animation-delay:-1.1s}.ball .t3{animation-delay:-1.9s}@keyframes tw{from{opacity:.55}to{opacity:1}}.ball .bell{animation:ring 1.3s ease-in-out infinite alternate}@keyframes ring{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}}
 @media(prefers-reduced-motion:reduce){.glit i{top:auto}}
+#vid.secret #spw{opacity:0;pointer-events:none}#vid.secret .eq{bottom:0;height:9rem}
 </style></head><body>
 <section id="start">
 <svg id="vinyl" class="ball" viewBox="0 0 400 480" aria-hidden="true"></svg>
 <div><h1>Carolines musikquiz med sina polerz</h1>
-<p>Mellandagsfest som om det vore 2006 igen. Tv:n spelar låtarna, ni dansar och alla svarar på sin egen mobil.</p>
-<div id="host"><h2>Visa quizet på tv:n</h2><div class="lab">Antal låtar (alla önskelåtar är med från 16)</div><div class="row" id="nS"></div>
+<p>Mellandagsfest för oss födda 1989. Tv:n spelar låtarna, ni dansar och alla svarar på sin egen mobil.</p>
+<div id="host"><h2>Visa quizet på tv:n</h2><div class="lab">Antal låtar</div><div class="row" id="nS"></div>
 <button class="main" id="go">Starta quizet</button> <button id="vt">Musik: Spotify</button> <button id="resume" hidden>Fortsätt förra spelet</button></div>
 <form id="join" autocomplete="off"><h2>Svara på mobilen</h2><label class="lab" for="kod">Koden från tv:n</label><div class="row"><input id="kod" inputmode="numeric" maxlength="4" placeholder="4 siffror"><button class="main">Gå med</button></div><div id="bad" role="alert"></div></form></div>
 </section>
 <section id="lobby" hidden><h1>Gör så här</h1><div id="steps"><div><h2>Gå med på mobilen</h2><p>Öppna kameran och rikta den mot koden. Tryck på länken som dyker upp. Alla gör likadant.</p><div class="qr" id="qj"></div><p>Går det inte? Öppna <b>jimmieekback.github.io</b> på mobilen och skriv <b id="lc"></b></p></div>
-<div><h2>Så spelar ni</h2><p>Musiken startar på tv:n. Startar den inte, välj Pausa eller spela.</p><p>Varje låt har tre frågor. Alla svarar på sin egen mobil.</p><p>När alla har svarat trycker en person på OK på fjärrkontrollen.</p><p>Rätt svar visas först när hela quizet är slut.</p></div></div><button class="main" id="ready">Alla är med, börja</button></section>
+<div><h2>Så spelar ni</h2><p>Musiken startar på tv:n. Startar den inte, välj Pausa eller spela.</p><p>Varje låt har tre frågor: A, B och C. Titeln är hemlig tills facit. Alla svarar på sin egen mobil.</p><p>När alla har svarat trycker en person på OK på fjärrkontrollen.</p><p>Rätt svar visas först när hela quizet är slut.</p></div></div><button class="main" id="ready">Alla är med, börja</button></section>
 <section id="game" hidden>
 <div id="top"><div id="pos"></div><div id="code"></div></div>
 <div id="mid"><div id="left"><div id="vid"><div id="yt"></div><div id="err" hidden></div><div id="cover" hidden></div><div id="pic"></div><div id="spw" hidden><div id="sp"></div></div></div>
@@ -125,9 +126,9 @@ body.phone #start h1{font-size:2.35rem}body.phone #vinyl{width:14rem!important;h
 /* Varje låt: videor (reserv efter den första), titel, artist, genre, frågor. Första alternativet är alltid rätt; ordningen blandas i spelet. */
 var S=[
 [['Gs069dndIYk','AWXub7E5moM'],'September','Earth, Wind & Fire','Disco',[
-['Vem skrev låten tillsammans med Maurice White och Al McKay?',['Allee Willis','Carole Bayer Sager','Valerie Simpson','Diane Warren'],'Willis avskydde först nonsensorden i refrängen, men White vägrade byta ut dem.'],
-['Samma medförfattare var senare med och skrev vilket tv-seriesignum?',['Vänner','Skål','Pantertanter','Huset fullt'],'Allee Willis var med och skrev I’ll Be There for You.'],
-['Vilket instrument gjorde Maurice White till gruppens signum?',['Kalimba','Marimba','Vibrafon','Steelpan'],'Kalimban, ett tumpiano, gav också namn åt hans produktionsbolag.']]],
+["Vilken grupp spelar?", ["Earth, Wind & Fire", "Kool & the Gang", "The Jacksons", "Chic"], "Låten är September från 1978."],
+["Låten är med i en fransk succéfilm från 2011 om en förlamad man och hans assistent. Vilken?", ["En oväntad vänskap", "Amélie från Montmartre", "The Artist", "Välkommen till Sticks"], "Assistenten dansar loss till gruppens musik."],
+["Titeln är en månad. Vad betyder månadens namn egentligen?", ["Den sjunde månaden", "Skördemånaden", "Höstens början", "Kejsarens månad"], "Det romerska året började i mars, så september var nummer sju."]]],
 [['aGSKrC7dGcY'],'Enjoy the Silence','Depeche Mode','Synthpop',[
 ['Vilket instrument bar upp Martin Gores långsamma demo?',['Harmonium','Cello','Akustisk gitarr','Cembalo'],'Alan Wilder och Flood såg danslåten i den stillsamma balladen.'],
 ['Vilken bok inspirerade videons vandrande kung?',['Lille prinsen','Alice i Underlandet','Kung Lear','Don Quijote'],'Kungen letar efter en stilla plats att fälla upp sin solstol på.'],
@@ -176,10 +177,10 @@ var S=[
 ['Producenten Patrik Berger gjorde också vilken låt med Robyn?',['Dancing On My Own','With Every Heartbeat','Call Your Girlfriend','Hang With Me'],'With Every Heartbeat är gjord med Kleerup.'],
 ['Under vilket artistnamn är medproducenten Linus Eklöw känd?',['Style of Eye','Kleerup','Eric Prydz','Rebecca & Fiona'],'Namnet kommer igen på flera svenska klubbspår.'],
 ['Vilken tv-serie gav låten ett stort lyft i USA?',['Girls','Gossip Girl','Glee','New Girl'],'Lena Dunhams rollfigur dansar till den i andra säsongen.']]],
-[['92cwKCU8Z5c'],'The Winner Takes It All','ABBA','ABBA',[
-['Vad var låtens arbetstitel?',['The Story of My Life','Another Morning Without You','Number 1, Number 1','A Bit of Myself'],'Den första versionen var stelare och snabbare.'],
-['Var spelades videon in?',['Marstrand','Viggsö','Visby','Smögen'],'Lasse Hallström regisserade sommaren 1980.'],
-['Hur många listettor fick ABBA totalt i Storbritannien?',['Nio','Sju','Elva','Tolv'],'Den här blev nummer åtta och Super Trouper den sista.']]],
+[['92cwKCU8Z5c'],'The Winner Takes It All','ABBA','Svensk pop',[
+["Vem i gruppen sjunger huvudstämman?", ["Agnetha Fältskog", "Anni-Frid Lyngstad", "Björn Ulvaeus", "Agnetha och Anni-Frid tillsammans"], "Låten är ABBA:s The Winner Takes It All från 1980."],
+["Vem sjunger låten i filmen Mamma Mia!?", ["Meryl Streep", "Amanda Seyfried", "Christine Baranski", "Julie Walters"], "Scenen spelades in på en klippa i Grekland."],
+["Låten handlar om en vinnare. I vilket land vann gruppen Eurovision 1974?", ["Storbritannien", "Luxemburg", "Nederländerna", "Sverige"], "Tävlingen hölls i Brighton, och de vann med Waterloo."]]],
 [['1k8craCGpgs'],'Don’t Stop Believin’','Journey','80-talets mjukrock',[
 ['Vad ligger egentligen rakt söder om centrala Detroit?',['Windsor i Kanada','Toledo i Ohio','Eriesjön','Dearborn i Michigan'],'”South Detroit” finns inte. Steve Perry tyckte bara att det lät bäst.'],
 ['Från vilket band kom Jonathan Cain?',['The Babys','Styx','REO Speedwagon','Survivor'],'Där spelade han med John Waite.'],
@@ -189,62 +190,62 @@ var S=[
 ['Medförfattaren Cathy Dennis var också med och skrev vilken Britneylåt?',['Toxic','Womanizer','Stronger','Everytime'],'Toxic skrevs med svenska Bloodshy & Avant.'],
 ['Vilken artist ska ha tackat nej till låten före Kylie?',['Sophie Ellis-Bextor','Dannii Minogue','Geri Halliwell','Natalie Imbruglia'],'Även S Club 7 sägs ha fått erbjudandet.']]],
 [['Zi_XLOBDo_Y'],'Billie Jean','Michael Jackson','80-talspop och soul',[
-['Vem spelar bas på inspelningen?',['Louis Johnson','Bernard Edwards','Marcus Miller','Nathan Watts'],'Han var ena halvan av The Brothers Johnson.'],
-['Bruce Swedien mixade låten 91 gånger. Vilken mix hamnade på skivan?',['Nummer 2','Nummer 91','Nummer 47','Nummer 13'],'Quincy Jones bad att få höra den tidiga mixen igen.'],
-['Vilken annan klassisk video har samma regissör?',['a-ha – Take On Me','Peter Gabriel – Sledgehammer','Madonna – Vogue','Michael Jackson – Thriller'],'Steve Barron gjorde båda.']]],
+["Vem sjunger?", ["Michael Jackson", "Prince", "Stevie Wonder", "Lionel Richie"], "Låten är Billie Jean från 1982."],
+["Artisten spelar Fågelskrämman i en filmmusikal från 1978. Vilken?", ["The Wiz", "Trollkarlen från Oz", "Grease", "Hair"], "Diana Ross spelade Dorothy."],
+["Titeln delar namn med Billie Jean King. I vilken sport är hon en legendar?", ["Tennis", "Golf", "Simning", "Friidrott"], "Hon vann 39 Grand Slam-titlar och slog Bobby Riggs i Könens kamp 1973."]]],
 /* Önskelåtar (index 17 och uppåt) prioriteras i urvalet. */
 [['gYjB4ShXVyo','CfrfXSsp0wY'],'Färger i en vind','Heléne Lundström, ur Pocahontas','Disney på svenska',[
-['Vem skrev den svenska texten?',['Monica Forsberg','Ingela Forsman','Britt G. Hallqvist','Doreen Denning'],'Hon har även skrivit många schlagertexter.'],
-['Vem sjunger låten i filmens engelska original?',['Judy Kuhn','Lea Salonga','Jodi Benson','Paige O’Hara'],'Kuhn sjöng, medan Irene Bedard gjorde talrösten.'],
-['Originalets textförfattare Stephen Schwartz skrev senare vilken musikal?',['Wicked','Rent','Hairspray','Mamma Mia!'],'Han skrev även Godspell och Pippin.']]],
+["Vilken Disneyfilm kommer låten ifrån?", ["Pocahontas", "Mulan", "Lejonkungen", "Ringaren i Notre Dame"], "Låten är Färger i en vind, sjungen av Heléne Lundström."],
+["Mel Gibson gör en av rösterna i filmens original. I vilken film spelar han William Wallace?", ["Braveheart", "Gladiator", "Rob Roy", "Patrioten"], "I Disneyfilmen gör han rösten till John Smith."],
+["Låten handlar om vinden. Vad mäter man med Beaufortskalan?", ["Vindstyrka", "Jordbävningar", "Våghöjd", "Lufttryck"], "Skalan går från 0, stiltje, till 12, orkan."]]],
 [['kSNmiOGTP8E','pF13ssJPMv8','W5SGEJapr74'],'Skönheten och odjuret','Tommy Körberg och Sofia Källgren','Disney på svenska',[
-['Textförfattaren Howard Ashman hade tidigare skrivit vilken musikal?',['Little Shop of Horrors','A Chorus Line','Cats','Sweeney Todd'],'Den skrev han också med Alan Menken. Ashman dog innan Skönheten och odjuret hade premiär.'],
-['Vem sjöng popversionen med Céline Dion?',['Peabo Bryson','Aaron Neville','James Ingram','Luther Vandross'],'Året därpå hade Bryson en Disneyhit till, med A Whole New World.'],
-['Vilken plats fick Tommy Körberg i Eurovision 1988 med Stad i ljus?',['12','5','9','18'],'Céline Dion vann samma år, för Schweiz.']]],
+["Vilken svensk sångare sjunger duetten med Sofia Källgren?", ["Tommy Körberg", "Peter Jöback", "Björn Skifs", "Anders Glenmark"], "Låten är Skönheten och odjuret från 1991."],
+["Sångaren hade en av huvudrollerna i en musikal av Benny och Björn. Vilken?", ["Chess", "Kristina från Duvemåla", "Mamma Mia!", "Cats"], "Han spelade den ryske schackspelaren, först i London 1986."],
+["Sagan utspelar sig i Frankrike. Vilken flod rinner genom Paris?", ["Seine", "Loire", "Rhône", "Donau"], "Seine mynnar i Engelska kanalen."]]],
 [['f5qICl3Fr3w','AVL9jNxj7z8'],'What You Waiting For?','Gwen Stefani','2000-talspop',[
-['Vem skrev låten tillsammans med Gwen Stefani?',['Linda Perry','Pharrell Williams','Cathy Dennis','Kara DioGuardi'],'Perry sjöng tidigare i 4 Non Blondes.'],
-['Vilken bok leker videon med?',['Alice i Underlandet','Trollkarlen från Oz','Peter Pan','Snövit'],'Stefani spelar flera av bokens figurer.'],
-['Videons regissör Francis Lawrence gjorde senare vilken film?',['I Am Legend','300','Tron: Legacy','Watchmen'],'Han regisserade även flera av Hungerspelen-filmerna.']]],
+["Vem sjunger?", ["Gwen Stefani", "Fergie", "Nelly Furtado", "Kelis"], "Låten är What You Waiting For? från 2004."],
+["Sångerskan spelar filmstjärnan Jean Harlow i en film från 2004. Vilken?", ["The Aviator", "Chicago", "Ray", "Walk the Line"], "Martin Scorsese regisserade och Leonardo DiCaprio spelade Howard Hughes."],
+["I låten tickar en klocka. Vad heter klocktornet vid parlamentet i London sedan 2012?", ["Elizabeth Tower", "Victoria Tower", "Big Ben Tower", "St Stephen’s Tower"], "Big Ben är egentligen namnet på den stora klockan i tornet."]]],
 [['XpqqjU7u5Yc'],'How Deep Is Your Love','Bee Gees','Disco',[
-['För vilken sångerska var låten först tänkt?',['Yvonne Elliman','Donna Summer','Olivia Newton-John','Barbra Streisand'],'Hon fick i stället If I Can’t Have You till samma film.'],
-['Vid vilken fransk studio arbetade gruppen med filmlåtarna?',['Château d’Hérouville','Studio Miraval','Super Bear','Studio Guillaume Tell'],'Bowie och Elton John hade redan spelat in där.'],
-['Vilken grupp fick en brittisk etta med sin cover 1996?',['Take That','Boyzone','Westlife','East 17'],'Det blev gruppens sista singel före uppbrottet.']]],
+["Vilken grupp sjunger?", ["Bee Gees", "Chicago", "The Carpenters", "Hall & Oates"], "Låten är How Deep Is Your Love från 1977."],
+["Låten är med i en film där John Travolta dansar disco. Vilken?", ["Saturday Night Fever", "Grease", "Flashdance", "Footloose"], "Soundtracket blev ett av tidernas mest sålda."],
+["Låten frågar hur djupt något är. I vilket hav ligger världens djupaste punkt?", ["Stilla havet", "Atlanten", "Indiska oceanen", "Norra ishavet"], "Marianergraven är nästan elva kilometer djup."]]],
 [['RIZdjT1472Y'],'Human','The Killers','Indierock',[
-['Vilken författare inspirerade den omdiskuterade textraden i refrängen?',['Hunter S. Thompson','Jack Kerouac','Charles Bukowski','Kurt Vonnegut'],'Han ska ha varnat för att Amerika fostrade en generation dansare.'],
-['Vem producerade låten med bandet?',['Stuart Price','Flood','Alan Moulder','Brian Eno'],'Price hade dessförinnan gjort Madonnas Confessions on a Dance Floor.'],
-['Bandet tog sitt namn från ett påhittat band i vems video?',['New Order','The Cure','Pulp','Duran Duran'],'Namnet syns på bastrumman i Crystal.']]],
+["Vilket band spelar?", ["The Killers", "Keane", "Snow Patrol", "Kaiser Chiefs"], "Låten är Human från 2008."],
+["Bandet kommer från en stad som är känd för sina kasinon. Vilken?", ["Las Vegas", "Atlantic City", "Reno", "Monte Carlo"], "Sångaren Brandon Flowers jobbade som piccolo på ett hotell där."],
+["Låten handlar om att vara människa. Hur många kromosomer har en människa normalt?", ["46", "23", "44", "48"], "De sitter i 23 par. Schimpanser har 48."]]],
 [['QUvVdTlA23w'],'Sweet Dreams','Marilyn Manson','Industrimetall',[
-['På vilken skiva kom covern?',['Smells Like Children','Portrait of an American Family','Antichrist Superstar','Mechanical Animals'],'Det är en ep från 1995.'],
-['Vem producerade den med bandet?',['Trent Reznor','Al Jourgensen','Flood','Rick Rubin'],'Manson låg på Reznors skivbolag Nothing Records.'],
-['Vem regisserade videon?',['Dean Karr','Floria Sigismondi','Samuel Bayer','Mark Romanek'],'Sigismondi gjorde i stället The Beautiful People.']]],
+["Vem gör den här covern?", ["Marilyn Manson", "Rob Zombie", "Nine Inch Nails", "Alice Cooper"], "Låten är Sweet Dreams, i hans version från 1995. Originalet gjorde Eurythmics 1983."],
+["En seglivad skolgårdsmyt påstod att artisten som barn spelade den nördige bästisen i en tv-serie. Vilken?", ["En härlig tid", "Huset fullt", "Fresh Prince i Bel-Air", "Beverly Hills"], "Myten är falsk. Paul i En härlig tid spelades av Josh Saviano, som senare blev jurist."],
+["Låten handlar om drömmar. Vilket hormon gör oss sömniga när det blir mörkt?", ["Melatonin", "Adrenalin", "Insulin", "Dopamin"], "Det bildas i tallkottkörteln i hjärnan."]]],
 [['5anLPw0Efmo'],'My Immortal','Evanescence','Gotisk rock',[
-['I vilken stad är videon inspelad?',['Barcelona','Prag','Paris','Lissabon'],'Den spelades in i de gotiska kvarteren hösten 2003.'],
-['Vilken film hade med både den här låten och Bring Me to Life?',['Daredevil','Underworld','Elektra','The Punisher'],'Filmen från 2003 gav bandet det stora genombrottet.'],
-['Från vilken stad kommer bandet?',['Little Rock','Nashville','Tulsa','Austin'],'Amy Lee och Ben Moody möttes på ett ungdomsläger i Arkansas.']]],
+["Vilket band spelar?", ["Evanescence", "Within Temptation", "Nightwish", "Paramore"], "Låten är My Immortal från 2003."],
+["Bandet slog igenom med en superhjältefilm från 2003, där Ben Affleck spelar en blind advokat. Vilken?", ["Daredevil", "Hulk", "X-Men 2", "Spider-Man"], "Bring Me to Life var med på filmens soundtrack."],
+["Titeln handlar om odödlighet. Var var den nästan odödlige Akilles sårbar?", ["I hälen", "I knät", "I hjärtat", "I ögat"], "Därav uttrycket akilleshäl."]]],
 [['2s3iGpDqQpQ'],'Falling Away from Me','Korn','Nu metal',[
-['I vilken tv-serie spelades låten för första gången?',['South Park','The Simpsons','Family Guy','Beavis and Butt-Head'],'Bandet medverkade i Halloweenavsnittet 1999.'],
-['Vem regisserade videon?',['Fred Durst','Jonathan Davis','McG','Joseph Kahn'],'Limp Bizkits sångare satt i regissörsstolen.'],
-['Hur valdes omslaget till albumet Issues?',['Tävling bland fansen','Lottning på en konsert','Skiss av Todd McFarlane','Teckning av bandets barn'],'Todd McFarlane gjorde omslaget till Follow the Leader.']]],
+["Vilket band spelar?", ["Korn", "Limp Bizkit", "Slipknot", "Deftones"], "Låten är Falling Away from Me från 1999."],
+["Bandet gästade en tecknad tv-serie när låten var ny. Vilken?", ["South Park", "The Simpsons", "Family Guy", "Futurama"], "De var med i ett Halloweenavsnitt 1999."],
+["Låten handlar om att falla. Vem sägs ha kommit på gravitationen av ett fallande äpple?", ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Johannes Kepler"], "Om äpplet verkligen föll i huvudet på honom är mer osäkert."]]],
 [['p3j2NYZ8FKs'],'West End Girls','Pet Shop Boys','Synthpop',[
-['Vem producerade den första versionen från 1984?',['Bobby Orlando','Giorgio Moroder','Arthur Baker','Trevor Horn'],'Den blev en klubbhit, men det var omtagningen som blev etta.'],
-['Vem producerade versionen som blev etta?',['Stephen Hague','Trevor Horn','Daniel Miller','Mike Stock'],'Hague arbetade senare med New Order på True Faith.'],
-['Vilken dikt har Neil Tennant angett som inspiration?',['The Waste Land','Howl','The Raven','Ozymandias'],'T.S. Eliots många berättarröster gav idén till textens växlande röster.']]],
+["Vilken duo ligger bakom låten?", ["Pet Shop Boys", "Erasure", "Eurythmics", "Tears for Fears"], "Låten är West End Girls, etta i Storbritannien 1986."],
+["Duon fick också en stor hit med en cover på en låt som Elvis sjungit. Vilken?", ["Always on My Mind", "Suspicious Minds", "Love Me Tender", "Burning Love"], "Deras version blev brittisk juletta 1987."],
+["Låten utspelar sig i Londons teaterkvarter. Vad heter motsvarigheten i New York?", ["Broadway", "Hollywood", "Wall Street", "Soho"], "Londons teaterkvarter heter West End."]]],
 [['Oe9VB8t3m2w','j8fHNdrZTSI'],'It’s All Coming Back to Me Now','Céline Dion','Powerballad',[
-['Vilken grupp gav ut originalet 1989?',['Pandora’s Box','Fire Inc.','Heart','Vixen'],'Gruppen var Jim Steinmans eget projekt.'],
-['Vilken roman inspirerade Jim Steinman?',['Svindlande höjder','Jane Eyre','Dracula','Rebecca'],'Han ville skriva sin mest passionerade kärlekssång.'],
-['Vem sjöng duetten med Meat Loaf 2006?',['Marion Raven','Lene Marlin','Bonnie Tyler','Cher'],'Norskan var tidigare ena halvan av M2M.']]],
+["Vem sjunger?", ["Céline Dion", "Mariah Carey", "Whitney Houston", "Barbra Streisand"], "Låten är It’s All Coming Back to Me Now från 1996."],
+["Sångerskan sjunger ledmotivet till en film som vann elva Oscars 1998. Vilken?", ["Titanic", "Forrest Gump", "Braveheart", "Den engelske patienten"], "My Heart Will Go On fick själv en Oscar för bästa sång."],
+["Sångerskan vann Eurovision 1988, men inte för sitt hemland Kanada. För vilket land?", ["Schweiz", "Frankrike", "Belgien", "Luxemburg"], "Hon vann med en enda poängs marginal."]]],
 [['UCCyoocDxBA'],'Helena','My Chemical Romance','Emo',[
-['Vem handlar låten om?',['Bröderna Ways mormor','Gerard Ways lärare','Frank Ieros syster','En rollfigur hos Poe'],'Elena uppmuntrade Gerard Way att sjunga och måla.'],
-['Videons regissör Marc Webb långfilmsdebuterade med vilken film?',['(500) Days of Summer','Juno','Garden State','Scott Pilgrim vs. the World'],'Därefter gjorde han The Amazing Spider-Man.'],
-['Vem producerade albumet?',['Howard Benson','Rob Cavallo','Butch Walker','Jerry Finn'],'Cavallo producerade i stället nästa album, The Black Parade.']]],
+["Vilket band spelar?", ["My Chemical Romance", "Fall Out Boy", "Panic! at the Disco", "The Used"], "Låten är Helena från 2004."],
+["Bandets sångare skapade en serietidning som blev en Netflixserie. Vilken?", ["The Umbrella Academy", "Stranger Things", "Locke & Key", "The Sandman"], "Gerard Way skrev serien, som blev tv-serie 2019."],
+["Titeln är ett kvinnonamn. Det bär också ön dit Napoleon förvisades 1815. Vilken?", ["Sankt Helena", "Elba", "Korsika", "Malta"], "Elba var hans första exil. Från Sankt Helena kom han aldrig tillbaka."]]],
 [['dGR65RWwzg8'],'I’m with You','Avril Lavigne','Poprock',[
-['Vilket låtskrivarteam skrev låten med Lavigne?',['The Matrix','Stargate','The Neptunes','Xenomania'],'Trion var också med och skrev Complicated och Sk8er Boi.'],
-['Vilken artist samplade låten i Cheers (Drink to That)?',['Rihanna','Kesha','Nicki Minaj','Katy Perry'],'Lavigne dyker själv upp i den videon.'],
-['Vilken fotograf regisserade videon?',['David LaChapelle','Anton Corbijn','Herb Ritts','Mario Testino'],'Han gjorde även Christina Aguileras Dirrty.']]],
+["Vem sjunger?", ["Avril Lavigne", "Michelle Branch", "Kelly Clarkson", "Alanis Morissette"], "Låten är I’m with You från 2002."],
+["Sångerskan gör rösten till en pungråtta i en animerad film från 2006. Vilken?", ["På andra sidan häcken", "Ice Age 2", "Happy Feet", "Bilar"], "Hon spelar pungråttan Heather."],
+["Sångerskan kommer från Kanada. Vad heter landets huvudstad?", ["Ottawa", "Toronto", "Montréal", "Vancouver"], "Toronto är störst, men Ottawa är huvudstad."]]],
 [['IcrbM1l_BoI'],'Wake Me Up','Avicii','EDM',[
-['Medförfattaren Mike Einziger är gitarrist i vilket band?',['Incubus','311','Hoobastank','Maroon 5'],'Han spelar också den akustiska gitarren i låten.'],
-['På vilken festival spelades låten live första gången?',['Ultra i Miami','Coachella','Tomorrowland','Summerburst'],'Publiken 2013 blev förbryllad av banjon och countrytonerna.'],
-['Dan Tyminski sjunger på uppföljaren Hey Brother. I vilken film är han George Clooneys sångröst?',['O Brother, Where Art Thou?','Leatherheads','Crazy Heart','Cold Mountain'],'Där sjunger han I Am a Man of Constant Sorrow.']]]
+["Vilken svensk artist ligger bakom låten?", ["Avicii", "Swedish House Mafia", "Alesso", "Basshunter"], "Låten är Wake Me Up från 2013."],
+["Vem sjunger på låten?", ["Aloe Blacc", "John Legend", "Bruno Mars", "Pharrell Williams"], "Hans namn stod inte ens med på singeln."],
+["Låten handlar om att vakna. Hur länge sov Törnrosa enligt sagan?", ["Hundra år", "Sju år", "Tusen år", "Ett år"], "Hela slottet somnade samtidigt som hon."]]]
 ];
 </script>
 <script>
@@ -2582,17 +2583,17 @@ window.onSpotifyIframeApiReady=function(a){spApi=a;if(g&&g.v===0&&g.m==='tv'&&!$
 function slides(){var e=$('pic');if(!PHOTOS.length||e.offsetParent===null)return;var i=document.createElement('img');i.alt='';i.src=PHOTOS[ph++%PHOTOS.length];i.className='k'+ph%3;i.onload=function(){e.appendChild(i);while(e.children.length>2)e.removeChild(e.firstChild)}}
 setInterval(slides,6000);
 /* Tv:n och mobilerna delar en fyrsiffrig kod. Första siffran är antal låtar, resten blandar ordningen likadant överallt. Ingen server behövs. */
-var $=function(i){return document.getElementById(i)},LEN=[8,16,24,30],WISH=17,L=1,V=0,g=null,P=[19,0,27,16,21,28,24,20,25,22,23,17,18,26,13,29,1,4,6,15,8,2,11,9,5,7,12,14,3,10],set=null,yt=null,ytReady=false,cur=-1,vi=0,AB='ABCD';
+var $=function(i){return document.getElementById(i)},LEN=[13,16],WISH=17,L=1,V=0,g=null,P=[19,27,21,28,24,20,25,22,23,17,18,26,29,0,16,13,1,4,6,15,8,2,11,9,5,7,12,14,3,10],set=null,yt=null,ytReady=false,cur=-1,vi=0,AB='1234';
 function size(){var w=innerWidth,h=innerHeight,tv=w>h&&w>=700&&!(g&&g.m==='mob');document.documentElement.style.fontSize=(tv?Math.min(w/80,h/45):16)+'px';document.body.className=(tv?'':'phone')+(g&&g.m==='mob'?' mob':'')}
 addEventListener('resize',size);
 function build(code){
  var s=(+code)*7919+13,i;function rnd(n){s=(s*16807)%2147483647;return s%n}for(i=0;i<9;i++)rnd(9);
  function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
- var w=[],o=[];S.forEach(function(_,i){(i<WISH?o:w).push(i)});
+ var w=[],o=[];S.forEach(function(_,i){if(i>=WISH)w.push(i);else if(SP[i])o.push(i)}); /* övriga låtar i S har ännu inte fått A, B och C-frågor */
  var c=+code.charAt(0),ids=c>4?P.slice(0,LEN[c-5]):mix(mix(w).concat(mix(o)).slice(0,LEN[c-1])); /* 5-8 = Spotify, fast ordning som spellistan */
  return{s:ids,o:ids.map(function(){return[0,1,2].map(function(){return mix([0,1,2,3])})})};
 }
-function valid(c){return/^[1-8]\d{3}$/.test(c)}
+function valid(c){return/^[1256]\d{3}$/.test(c)}
 function save(){try{localStorage.setItem('quiz3',JSON.stringify(g))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('quiz3'))}catch(e){return null}}
 function show(id){['start','lobby','game','end'].forEach(function(x){$(x).hidden=x!==id});scrollTo(0,0)}
@@ -2602,20 +2603,20 @@ function qr(id,t){var q=qrcode(0,'M'),n,x,y,d='';q.addData(t);q.make();n=q.getMo
 function lobby(){spStop();if(yt&&yt.pauseVideo)yt.pauseVideo();qr('qj',location.href.split('#')[0]+'#'+g.c);$('lc').textContent=g.c;g.l=1;save();show('lobby');$('ready').focus()}
 $('ready').onclick=function(){g.l=0;save();show('game');cur=g.v===0?-1:cur;draw();if(cur!==-1&&yt&&yt.playVideo&&g.v!==0)yt.playVideo()};
 $('qrb').onclick=lobby;
-function begin(state){g=state;set=build(g.c);cur=-1;size();save();if(g.m==='tv'&&g.l)return lobby();show('game');draw();if(window.ytBad&&g.m==='tv'&&$('cover').hidden)fail()}
+function begin(state){g=state;set=build(g.c);cur=-1;size();save();if(g.m==='tv'&&g.l)return lobby();show('game');draw();if(window.ytBad&&g.m==='tv'&&g.v!==0&&!g.f)fail()}
 function total(){return set.s.length*3}
 function draw(){var dn=g.m==='tv'&&!g.f&&g.d;document.body.className=document.body.className.replace(/ ?dance/,'')+(dn?' dance':'');
  var mob=g.m==='mob',f=g.f,song=f?g.i:Math.floor(g.i/3),k=g.i%3,s=S[set.s[song]],o=$('opts'),n=set.s.length;
- $('pos').textContent=(f?'Facit: låt ':'Låt ')+(song+1)+' av '+n+(f?'':', fråga '+(k+1)+' av 3');
+ $('pos').textContent=(f?'Facit: låt ':'Låt ')+(song+1)+' av '+n+(f?'':', fråga '+'ABC'.charAt(k));
  $('code').textContent=mob?'Kod '+g.c:f?'':'Svara på mobilen med kod '+g.c;
- $('song').textContent=s[1];$('art').textContent=s[2]+' · '+s[3];
+ $('song').textContent=f?s[1]:'Vilken låt är det?';$('art').textContent=f?s[2]+' · '+s[3]:s[3];$('vid').className=!f&&!dn&&!mob?'secret':'';
  o.innerHTML='';$('q').textContent=f?'':s[4][k][0];
  if(f)s[4].forEach(function(q,j){var d=el(o,'div','ans');el(d,'p','',q[0]);el(d,'b','',AB.charAt(set.o[song][j].indexOf(0))+'. '+q[1][0]);el(d,'p','',q[2])});
  else set.o[song][k].forEach(function(x,j){var on=mob&&g.a[g.i]===x,b=el(o,mob?'button':'div','opt'+(on?' on':''));el(b,'b','',AB.charAt(j));el(b,'span','',s[4][k][1][x]);if(mob){b.setAttribute('aria-pressed',on);b.onclick=function(){g.a[g.i]=x;save();draw()}}});
  var last=f?g.i===n-1:g.i===total()-1;
  $('next').textContent=f?(last?'Avsluta':'Nästa låt'):last?(mob?'Lämna in':'Visa facit'):k<2?'Nästa fråga':'Nästa låt';
  if(dn){$('pos').textContent='Danspaus';$('q').textContent='Upp och dansa!';o.innerHTML='';el(o,'p','',dt()[4]).id='chal';$('song').textContent=dt()[0];$('art').textContent=dt()[1]+' · Danslåt';var me=el(o,'div','');me.id='mem';el(me,'b','','Minns du 2006?');me.appendChild(document.createTextNode(MEM[(song+(+g.c))%MEM.length]));$('next').textContent='Nästa låt'}$('prev').hidden=g.i===0;$('qrb').hidden=!!f||dn;$('note').textContent=mob?(g.a[g.i]===undefined?'Tryck på det svar du tror på':'Svaret är sparat. Du kan ändra dig.'):f?'':'När alla har svarat: tryck OK på fjärrkontrollen.';
- if(dn)$('note').textContent='';if(!mob){$('next').focus();if(cur!==(dn?200+g.i:song+(f?100:0))){cur=(dn?200+g.i:song+(f?100:0));vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1);if(g.v===0)spot(!g.f)}else{cover(0);video()}}$('spw').hidden=$('pic').hidden=g.v!==0;$('play').textContent=g.v===0||$('cover').hidden?'Pausa eller spela':'Spela video'}
+ if(dn)$('note').textContent='';if(!mob){$('next').focus();if(cur!==(dn?200+g.i:song+(f?100:0))){cur=(dn?200+g.i:song+(f?100:0));vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1);if(g.v===0)spot(!g.f)}else{cover(!dn);video()}}$('spw').hidden=$('pic').hidden=g.v!==0;$('play').textContent=g.v===0||!g.f||$('cover').hidden?'Pausa eller spela':'Spela video'}
 }
 function handin(){
  var miss=[],i;for(i=0;i<total();i++)if(g.a[i]===undefined)miss.push(i);
@@ -2655,15 +2656,15 @@ function video(){
  yt=new YT.Player('yt',{videoId:vid(),width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,disablekb:1,origin:location.origin},events:{
   onReady:function(e){e.target.getIframe().tabIndex=-1;e.target.loadVideoById(vid())},onError:fail}});
 }
-window.onYouTubeIframeAPIReady=function(){ytReady=true;if(g&&g.m==='tv'&&!$('game').hidden&&$('cover').hidden)video()};
-var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=function(){window.ytBad=true;if(g&&g.m==='tv'&&!$('game').hidden&&$('cover').hidden)fail()};document.head.appendChild(sc);
+window.onYouTubeIframeAPIReady=function(){ytReady=true;if(g&&g.m==='tv'&&!$('game').hidden&&g.v!==0&&!g.f)video()};
+var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=function(){window.ytBad=true;if(g&&g.m==='tv'&&!$('game').hidden&&g.v!==0&&!g.f)fail()};document.head.appendChild(sc);
 $('go').onclick=function(){begin({m:'tv',c:(L+(V?1:5))+('00'+Math.floor(Math.random()*1000)).slice(-3),i:0,f:0,v:V,l:1,a:{}})};
 $('vt').onclick=function(){V=V?0:1;$('vt').textContent=V?'Musik: YouTube (kan ha reklam)':'Musik: Spotify';lens()};
 $('join').onsubmit=function(e){e.preventDefault();var c=$('kod').value.replace(/\s/g,'');if(!valid(c)){$('bad').textContent='Koden har fyra siffror och står högst upp på tv:n.';return}
  $('kod').blur();join(c)};
 function join(c){var o=load();if(o&&o.m==='mob'&&o.c===c&&o.f){g=o;set=build(c);size();return score()}begin(o&&o.m==='mob'&&o.c===c&&!o.f?o:{m:'mob',c:c,i:0,f:0,a:{}})};
 $('re').onclick=function(){if(location.hash)history.replaceState(null,'',location.pathname);try{localStorage.removeItem('quiz3')}catch(e){}g=null;size();lens();$('resume').hidden=true;$('kod').value='';show('start')};
-$('play').onclick=function(){if(g.v===0){if(spC)spC.togglePlay();return}if(!$('cover').hidden){cover(0);vi=0;$('play').textContent='Pausa eller spela';if(window.ytBad)fail();else video();return}if(yt&&yt.getPlayerState)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
+$('play').onclick=function(){if(g.v===0){if(spC)spC.togglePlay();return}if(g.f&&!$('cover').hidden){cover(0);vi=0;$('play').textContent='Pausa eller spela';if(window.ytBad)fail();else video();return}if(yt&&yt.getPlayerState)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
 $('again').onclick=function(){if(g.v===0){if(spC){spC.loadUri(spUri());spC.play()}return}if(yt&&yt.seekTo){yt.seekTo(0,true);yt.playVideo()}};
 var old=load();if(old&&valid(old.c)){$('resume').hidden=false;$('resume').onclick=function(){if(old.m==='mob'&&old.f){g=old;set=build(g.c);size();score()}else{begin(old);if(old.gate)gate()}}}
 function hash(){var c=location.hash.slice(1);if(valid(c)&&!(g&&g.m==='mob'&&g.c===c))join(c)}
