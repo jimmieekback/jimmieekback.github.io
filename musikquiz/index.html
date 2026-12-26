@@ -113,6 +113,7 @@ body.phone .opt{min-height:60px;padding:1rem 1.1rem;margin-bottom:.8rem}
 body.phone #next,body.phone #go,body.phone #ready,body.phone #end .main{display:block;width:100%;min-height:64px;font-size:1.3rem;text-align:center;margin:0 0 .9rem}
 body.phone #prev{min-height:48px}
 body.phone #join button{min-height:56px}body.phone #kod{min-height:56px;font-size:1.3rem}
+body.mob .glit{display:none}body.phone #vid.secret{height:24vw}body.phone #vid.secret .eq{height:14vw}
 </style></head><body>
 <section id="start">
 <svg id="vinyl" class="ball" viewBox="0 0 400 480" aria-hidden="true"></svg>
@@ -2615,18 +2616,18 @@ $('ready').onclick=function(){g.l=0;save();show('game');cur=g.v===0?-1:cur;draw(
 $('qrb').onclick=lobby;
 function begin(state){g=state;set=build(g.c);cur=-1;size();save();if(g.m==='tv'&&g.l)return lobby();show('game');draw();if(window.ytBad&&g.m==='tv'&&g.v!==0&&!g.f)fail()}
 function total(){return set.s.length*3}
-function draw(){var dn=g.m==='tv'&&!g.f&&g.d;document.body.className=document.body.className.replace(/ ?dance/,'')+(dn?' dance':'');
+function draw(){var tap=g.m==='mob'||(!g.f&&document.body.className.indexOf('phone')>=0);var dn=g.m==='tv'&&!g.f&&g.d;document.body.className=document.body.className.replace(/ ?dance/,'')+(dn?' dance':'');
  var mob=g.m==='mob',f=g.f,song=f?g.i:Math.floor(g.i/3),k=g.i%3,s=S[set.s[song]],o=$('opts'),n=set.s.length;
  $('pos').textContent=(f?'Facit: låt ':'Låt ')+(song+1)+' av '+n+(f?'':', fråga '+'ABC'.charAt(k));
  $('code').textContent=mob?'Kod '+g.c:f?'':'Svara på mobilen med kod '+g.c;
  $('song').textContent=f?s[1]:'Vilken låt är det?';$('art').textContent=f?s[2]+' · '+s[3]:s[3];$('vid').className=!f&&!dn&&!mob?'secret':'';
  o.innerHTML='';$('q').textContent=f?'':s[4][k][0];
  if(f)s[4].forEach(function(q,j){var d=el(o,'div','ans');el(d,'p','',q[0]);el(d,'b','',AB.charAt(set.o[song][j].indexOf(0))+'. '+q[1][0]);el(d,'p','',q[2])});
- else set.o[song][k].forEach(function(x,j){var on=mob&&g.a[g.i]===x,b=el(o,mob?'button':'div','opt'+(on?' on':''));el(b,'b','',AB.charAt(j));el(b,'span','',s[4][k][1][x]);if(mob){b.setAttribute('aria-pressed',on);b.onclick=function(){g.a[g.i]=x;save();draw()}}});
+ else set.o[song][k].forEach(function(x,j){var on=tap&&g.a[g.i]===x,b=el(o,tap?'button':'div','opt'+(on?' on':''));el(b,'b','',AB.charAt(j));el(b,'span','',s[4][k][1][x]);if(tap){b.setAttribute('aria-pressed',on);b.onclick=function(){g.a[g.i]=x;save();draw()}}});
  var last=f?g.i===n-1:g.i===total()-1;
  $('next').textContent=f?(last?'Avsluta':'Nästa låt'):last?(mob?'Lämna in':'Visa facit'):k<2?'Nästa fråga':'Nästa låt';
  if(dn){$('pos').textContent='Danspaus';$('q').textContent='Upp och dansa!';o.innerHTML='';el(o,'p','',dt()[4]).id='chal';$('song').textContent=dt()[0];$('art').textContent=dt()[1]+' · Danslåt';var me=el(o,'div','');me.id='mem';el(me,'b','','Minns du 2006?');me.appendChild(document.createTextNode(MEM[(song+(+g.c))%MEM.length]));$('next').textContent='Nästa låt'}$('prev').hidden=g.i===0;$('qrb').hidden=!!f||dn;$('note').textContent=mob?(g.a[g.i]===undefined?'Tryck på det svar du tror på':'Svaret är sparat. Du kan ändra dig.'):f?'':'När alla har svarat: tryck OK på fjärrkontrollen.';
- if(dn)$('note').textContent='';if(!mob){$('next').focus();if(cur!==(dn?200+g.i:song+(f?100:0))){cur=(dn?200+g.i:song+(f?100:0));vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1);if(g.v===0)spot(!g.f)}else{cover(!dn);video()}}$('spw').hidden=$('pic').hidden=g.v!==0;$('play').textContent=g.v===0||!g.f||$('cover').hidden?'Pausa eller spela':'Spela video'}
+ if(tap&&g.m==='tv'&&!f)$('note').textContent=g.a[g.i]===undefined?'Tryck på ditt svar. Spelar ni flera? Skanna QR-koden och svara på var sin mobil.':'Svaret är sparat. Tryck på Nästa när du är klar.';if(dn)$('note').textContent='';if(!mob){$('next').focus();if(cur!==(dn?200+g.i:song+(f?100:0))){cur=(dn?200+g.i:song+(f?100:0));vi=0;if(g.f||g.v===0){if(yt&&yt.stopVideo)yt.stopVideo();$('err').hidden=true;cover(1);if(g.v===0)spot(!g.f)}else{cover(!dn);video()}}$('spw').hidden=$('pic').hidden=g.v!==0;$('play').textContent=g.v===0||!g.f||$('cover').hidden?'Pausa eller spela':'Spela video'}
 }
 function handin(){
  var miss=[],i;for(i=0;i<total();i++)if(g.a[i]===undefined)miss.push(i);
@@ -2643,7 +2644,7 @@ function score(){
  el(r,'p','','Visa upp poängen. Högst vinner.');
  for(i=0;i<total();i++){var s=S[set.s[Math.floor(i/3)]],q=s[4][i%3],ok=g.a[i]===0;if(i%3===0)el(r,'h2','',s[1]);var d=el(r,'div','ans');el(d,'p','',q[0]);el(d,'b',ok?'':'wrong',(ok?'Rätt: ':g.a[i]===undefined?'Inget svar':'Fel: ')+(g.a[i]===undefined?'':q[1][g.a[i]]));if(!ok)el(d,'p','','Rätt svar: '+q[1][0])}
 }
-function tvEnd(){spStop();if(yt&&yt.stopVideo)yt.stopVideo();show('end');$('re').hidden=false;$('win').textContent='Vilken partypingla vann?';$('res').innerHTML='';el($('res'),'p','','Alla trycker på Rätta mina svar på mobilen. Den som har flest rätt vinner.');$('re').focus()}
+function tvEnd(){spStop();if(yt&&yt.stopVideo)yt.stopVideo();show('end');$('re').hidden=false;$('win').textContent='Vilken partypingla vann?';$('res').innerHTML='';el($('res'),'p','','Alla trycker på Rätta mina svar på mobilen. Den som har flest rätt vinner.');var n=0,p=0,i;for(i=0;i<total();i++)if(g.a[i]!==undefined){n++;if(g.a[i]===0)p++}if(n){$('win').textContent=p+' rätt av '+total();$('res').firstChild.textContent='Det är svaren som trycktes in på den här skärmen.'}$('re').focus()}
 $('next').onclick=function(){
  var mob=g.m==='mob';
  if(g.f){if(g.i===set.s.length-1)return tvEnd();g.i++}
