@@ -2580,15 +2580,18 @@ var MEM=['Vilken låt var din ringsignal?','Vad stod det i din status på MSN?',
 var SP={20:'0qp2BkreL7bxaFdc25VihQ',25:'4h1mYUrjovnMowXjXpW6BT',19:'6hs1ZCr4v4E4gX4OP4Nhkm',17:'6ufZzqmQplfDeNETpptObq',21:'1sTsuZTdANkiFd7T34H3nb',27:'5dTHtzHFPyi8TlTtzoz1J9',26:'5EQzuYfTZt7B2LqlvTF49l',29:'0nrRP2bk19rLc0orkWPQk2',24:'7esse6cP2EtzO6eCbyQGHP',28:'1jlG3KJ3gdYmhfuySFfpO1',16:'7J1uxwnxfQLu4APicE5Rnj',18:'2P9MzIjW30ZAcAyUIU0bS9',23:'4UzVcXufOhGUwF56HT7b8M',13:'3oEkrIfXfSh9zGnE7eBzSV',22:'2302lUwfZ4S4dVyPOCDFnQ',0:'2grjqo0Frpf2okIBiifQKs'};
 /* Bilder som visas i bildspelet, till exempel ['bilder/1.jpg','bilder/2.jpg'] */
 var PHOTOS=[];
-var spApi=null,spC=null,spBad=0,ph=0;
+var spApi=null,spC=null,spBad=0,ph=0,spOk=0,spT=0;
+/* Reserv: spelar Spotify inte inom åtta sekunder (som i vissa tv-webbläsare) byter spelet till YouTube-ljud */
+function watch(){spOk=0;clearTimeout(spT);spT=setTimeout(function(){if(!spOk&&g&&g.m==='tv'&&g.v===0&&!$('game').hidden)toYT()},8000)}
+function toYT(){clearTimeout(spT);if(window.ytBad){var e=$('err');e.textContent='Musiken går inte att spela i den här webbläsaren. Öppna quizet på en dator och koppla den till tv:n med HDMI.';e.hidden=false;return}spStop();g.v=1;save();cur=-1;draw()}
 function spUri(){return'spotify:track:'+(dt()?dt()[2]:SP[set.s[g.f?g.i:Math.floor(g.i/3)]])}
 function spot(play){
- $('spw').hidden=false;$('err').hidden=true;if(spBad)return spFail();if(!spApi)return;
+ $('spw').hidden=false;$('err').hidden=true;if(spBad)return spFail();if(play)watch();if(!spApi)return;
  if(spC){spC.loadUri(spUri());if(play)spC.play();return}
- spApi.createController($('sp'),{uri:spUri(),width:'100%',height:80},function(c){spC=c;var first=play;c.addListener('ready',function(){var f=$('spw').querySelector('iframe');if(f)f.tabIndex=-1;if(first){first=0;c.play()}})});
+ spApi.createController($('sp'),{uri:spUri(),width:'100%',height:80},function(c){spC=c;var first=play;c.addListener('playback_update',function(e){var d=e&&e.data;if(d&&!d.isPaused&&d.position>0)spOk=1});c.addListener('ready',function(){var f=$('spw').querySelector('iframe');if(f)f.tabIndex=-1;if(first){first=0;c.play()}})});
 }
 function spStop(){if(spC)spC.pause()}
-function spFail(){spBad=1;var e=$('err');e.textContent='Musiken från Spotify går inte att spela här. Börja om och byt till YouTube på startsidan, eller spela låten på en mobil.';e.hidden=false}
+function spFail(){spBad=1;toYT()}
 window.onSpotifyIframeApiReady=function(a){spApi=a;if(g&&g.v===0&&g.m==='tv'&&!$('game').hidden)spot(!g.f)};
 (function(){var x=document.createElement('script');x.src='https://open.spotify.com/embed/iframe-api/v1';x.onerror=function(){spBad=1;if(g&&g.v===0&&g.m==='tv'&&!$('game').hidden)spFail()};document.head.appendChild(x)})();
 function slides(){var e=$('pic');if(!PHOTOS.length||e.offsetParent===null)return;var i=document.createElement('img');i.alt='';i.src=PHOTOS[ph++%PHOTOS.length];i.className='k'+ph%3;i.onload=function(){e.appendChild(i);while(e.children.length>2)e.removeChild(e.firstChild)}}
