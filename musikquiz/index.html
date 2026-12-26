@@ -78,14 +78,14 @@ body.phone .res{font-size:1.1rem}body.phone .res span{width:6rem}
 body.phone .opt,body.phone .ans b{font-size:1.15rem}body.phone .ans p{font-size:1rem}body.phone #start h2{font-size:1.4rem}body.phone #code{display:inline-block;margin:.5rem 0;font-size:1.1rem}
 body.phone #start>div{display:flex;flex-direction:column}body.phone #join{order:1;margin-top:0}body.phone #host{order:2;margin-top:1.6rem}
 body.mob #vid,body.mob #ctl{display:none}body.phone #end .ans p{max-width:none}
-#cover{position:absolute;left:0;right:0;top:0;bottom:0;background:#1d0209;display:flex;align-items:center;justify-content:center}#cover svg{height:88%}
+#cover{position:absolute;left:0;right:0;top:0;bottom:0;background:#1d0209;display:flex;align-items:center;justify-content:center}#cover svg{height:88%}#nr{font-size:3.4rem;line-height:1.1;text-align:center;font-family:"Archivo Black",Arial Black,Arial,sans-serif;padding:0 3rem}body.phone #nr{font-size:1.6rem}
 </style></head><body>
 <section id="start">
 <svg id="vinyl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="198" fill="#1d0209"/><g fill="none"><g stroke="#4a1424" stroke-width="1.5"><circle cx="200" cy="200" r="184"/><circle cx="200" cy="200" r="172"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="142"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="118"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="88"/></g><path d="M200 200L95 32A198 198 0 0 1 168 5zM200 200l105 168a198 198 0 0 1-73 27z" fill="#5b2636" opacity=".55"/><circle cx="200" cy="200" r="70" fill="#ffc9d6"/><path d="M130 200a70 70 0 0 1 140 0z" fill="#fff3e2"/><path d="M186 160v52a14 11 0 1 0 6 9v-41l28-7v31a14 11 0 1 0 6 9v-62z" fill="#8f1230"/><circle cx="200" cy="240" r="5" fill="#1d0209"/></g></svg>
 <div><h1>Musikquiz för finsmakare</h1>
-<p>Tv:n visar videor och frågor. Alla svarar på varje fråga på sin egen mobil. Facit kommer när hela quizet är klart.</p>
+<p>Tv:n visar frågorna. Alla svarar på varje fråga på sin egen mobil. Facit kommer när hela quizet är klart.</p>
 <div id="host"><h2>Visa quizet på tv:n</h2><div class="lab">Antal låtar (alla önskelåtar är med från 16)</div><div class="row" id="nS"></div>
-<button class="main" id="go">Starta quizet</button> <button id="vt">YouTube-video: på</button> <button id="resume" hidden>Fortsätt förra spelet</button></div>
+<button class="main" id="go">Starta quizet</button> <button id="vt">Musik: Spotify</button> <button id="resume" hidden>Fortsätt förra spelet</button></div>
 <form id="join" autocomplete="off"><h2>Svara på mobilen</h2><label class="lab" for="kod">Koden från tv:n</label><div class="row"><input id="kod" inputmode="numeric" maxlength="4" placeholder="4 siffror"><button class="main">Gå med</button></div><div id="bad" role="alert"></div></form></div>
 </section>
 <section id="game" hidden>
@@ -223,17 +223,17 @@ var S=[
 ];
 (function(){
 /* Tv:n och mobilerna delar en fyrsiffrig kod. Första siffran är antal låtar, resten blandar ordningen likadant överallt. Ingen server behövs. */
-var $=function(i){return document.getElementById(i)},LEN=[8,16,24,30],WISH=17,L=1,V=1,g=null,set=null,yt=null,ytReady=false,cur=-1,vi=0,AB='ABCD';
+var $=function(i){return document.getElementById(i)},LEN=[8,16,24,30],WISH=17,L=1,V=0,g=null,P=[20,25,19,17,21,27,26,29,24,28,16,18,23,13,22,0,1,4,6,15,8,2,11,9,5,7,12,14,3,10],set=null,yt=null,ytReady=false,cur=-1,vi=0,AB='ABCD';
 function size(){var w=innerWidth,h=innerHeight,tv=w>h&&w>=700&&!(g&&g.m==='mob');document.documentElement.style.fontSize=(tv?Math.min(w/80,h/45):16)+'px';document.body.className=(tv?'':'phone')+(g&&g.m==='mob'?' mob':'')}
 addEventListener('resize',size);
 function build(code){
  var s=(+code)*7919+13,i;function rnd(n){s=(s*16807)%2147483647;return s%n}for(i=0;i<9;i++)rnd(9);
  function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
  var w=[],o=[];S.forEach(function(_,i){(i<WISH?o:w).push(i)});
- var ids=mix(mix(w).concat(mix(o)).slice(0,LEN[+code.charAt(0)-1]));
+ var c=+code.charAt(0),ids=c>4?P.slice(0,LEN[c-5]):mix(mix(w).concat(mix(o)).slice(0,LEN[c-1])); /* 5-8 = Spotify, fast ordning som spellistan */
  return{s:ids,o:ids.map(function(){return[0,1,2].map(function(){return mix([0,1,2,3])})})};
 }
-function valid(c){return/^[1-4]\d{3}$/.test(c)}
+function valid(c){return/^[1-8]\d{3}$/.test(c)}
 function save(){try{localStorage.setItem('quiz3',JSON.stringify(g))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('quiz3'))}catch(e){return null}}
 function show(id){['start','game','end'].forEach(function(x){$(x).hidden=x!==id});scrollTo(0,0)}
@@ -283,7 +283,7 @@ function fail(){
  var ids=S[set.s[g.f?g.i:Math.floor(g.i/3)]][0];if(ytReady&&++vi<ids.length)return video();
  var e=$('err'),a=document.createElement('a');e.innerHTML='';e.appendChild(document.createTextNode('Videon går inte att visa här. '));a.href='https://www.youtube.com/watch?v='+ids[0];a.target='_blank';a.rel='noopener';a.textContent='Öppna den på YouTube';e.appendChild(a);e.appendChild(document.createTextNode(' eller fortsätt med frågorna.'));e.hidden=false;
 }
-function cover(on){var c=$('cover');if(on&&!c.firstChild){var v=$('vinyl').cloneNode(true);v.removeAttribute('id');c.appendChild(v)}c.hidden=!on}
+function cover(on){var c=$('cover');if(on&&!c.firstChild){var v=$('vinyl').cloneNode(true);v.removeAttribute('id');c.appendChild(v)}if(on&&!$('nr'))el(c,'div','','').id='nr';if(on){$('nr').textContent=g.v===0?'Spela nummer '+(g.f?g.i+1:Math.floor(g.i/3)+1)+' i spellistan':'';c.firstChild.style.display=g.v===0?'none':''}c.hidden=!on}
 function vid(){return S[set.s[g.f?g.i:Math.floor(g.i/3)]][0][vi]}
 function video(){
  $('err').hidden=true;if(!ytReady)return;
@@ -293,8 +293,8 @@ function video(){
 }
 window.onYouTubeIframeAPIReady=function(){ytReady=true;if(g&&g.m==='tv'&&!$('game').hidden&&$('cover').hidden)video()};
 var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=function(){window.ytBad=true;if(g&&g.m==='tv'&&!$('game').hidden&&$('cover').hidden)fail()};document.head.appendChild(sc);
-$('go').onclick=function(){begin({m:'tv',c:(L+1)+('00'+Math.floor(Math.random()*1000)).slice(-3),i:0,f:0,v:V,a:{}})};
-$('vt').onclick=function(){V=V?0:1;$('vt').textContent=V?'YouTube-video: på':'Utan video: spela musiken själva'};
+$('go').onclick=function(){begin({m:'tv',c:(L+(V?1:5))+('00'+Math.floor(Math.random()*1000)).slice(-3),i:0,f:0,v:V,a:{}})};
+$('vt').onclick=function(){V=V?0:1;$('vt').textContent=V?'Musik: YouTube (kan ha reklam)':'Musik: Spotify'};
 $('join').onsubmit=function(e){e.preventDefault();var c=$('kod').value.replace(/\s/g,'');if(!valid(c)){$('bad').textContent='Koden har fyra siffror och står högst upp på tv:n.';return}
  var o=load();$('kod').blur();begin(o&&o.m==='mob'&&o.c===c&&!o.f?o:{m:'mob',c:c,i:0,f:0,a:{}})};
 $('re').onclick=function(){try{localStorage.removeItem('quiz3')}catch(e){}g=null;size();lens();$('resume').hidden=true;$('kod').value='';show('start')};
