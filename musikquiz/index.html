@@ -126,9 +126,9 @@ body.phone #start h1{font-size:2.35rem}body.phone #vinyl{width:14rem!important;h
 /* Varje låt: videor (reserv efter den första), titel, artist, genre, frågor. Första alternativet är alltid rätt; ordningen blandas i spelet. */
 var S=[
 [['Gs069dndIYk','AWXub7E5moM'],'September','Earth, Wind & Fire','Disco',[
-["Vilken grupp spelar, och vem grundade den?", ["Earth, Wind & Fire, Maurice White", "Kool & the Gang, Robert Bell", "Chic, Nile Rodgers", "The Commodores, Lionel Richie"], "Låten är September från 1978."],
+["Vilken grupp spelar?", ["Earth, Wind & Fire", "Kool & the Gang", "The Jacksons", "Chic"], "Låten är September från 1978."],
 ["Låten är med i den franska filmen En oväntad vänskap. Vem spelar assistenten Driss?", ["Omar Sy", "Jean Dujardin", "Vincent Cassel", "Romain Duris"], "Han dansar loss till gruppens musik på en födelsedagsfest."],
-["Titeln är en månad. Vilken romersk kejsare har gett namn åt månaden före?", ["Augustus", "Julius Caesar", "Nero", "Tiberius"], "Julius Caesar gav namn åt juli."]]],
+["Titeln är en månad. Vad betyder månadens namn egentligen?", ["Den sjunde månaden", "Skördemånaden", "Höstens början", "Kejsarens månad"], "Det romerska året började i mars, så september var nummer sju."]]],
 [['aGSKrC7dGcY'],'Enjoy the Silence','Depeche Mode','Synthpop',[
 ['Vilket instrument bar upp Martin Gores långsamma demo?',['Harmonium','Cello','Akustisk gitarr','Cembalo'],'Alan Wilder och Flood såg danslåten i den stillsamma balladen.'],
 ['Vilken bok inspirerade videons vandrande kung?',['Lille prinsen','Alice i Underlandet','Kung Lear','Don Quijote'],'Kungen letar efter en stilla plats att fälla upp sin solstol på.'],
@@ -178,9 +178,9 @@ var S=[
 ['Under vilket artistnamn är medproducenten Linus Eklöw känd?',['Style of Eye','Kleerup','Eric Prydz','Rebecca & Fiona'],'Namnet kommer igen på flera svenska klubbspår.'],
 ['Vilken tv-serie gav låten ett stort lyft i USA?',['Girls','Gossip Girl','Glee','New Girl'],'Lena Dunhams rollfigur dansar till den i andra säsongen.']]],
 [['92cwKCU8Z5c'],'The Winner Takes It All','ABBA','Svensk pop',[
-["Vem sjunger huvudstämman, och vem skrev texten?", ["Agnetha sjunger, Björn skrev", "Agnetha sjunger, Benny skrev", "Anni-Frid sjunger, Björn skrev", "Anni-Frid sjunger, Stikkan Anderson skrev"], "Låten är ABBA:s The Winner Takes It All från 1980."],
+["Vem i gruppen sjunger huvudstämman?", ["Agnetha Fältskog", "Anni-Frid Lyngstad", "Björn Ulvaeus", "Agnetha och Anni-Frid tillsammans"], "Låten är ABBA:s The Winner Takes It All från 1980."],
 ["Vem sjunger låten i filmen Mamma Mia!, och till vem?", ["Meryl Streep till Pierce Brosnan", "Meryl Streep till Colin Firth", "Amanda Seyfried till Dominic Cooper", "Christine Baranski till Stellan Skarsgård"], "Scenen spelades in på en klippa i Grekland."],
-["Låten handlar om en vinnare. Hur många poäng räckte för gruppens seger i Eurovision 1974?", ["24", "12", "48", "162"], "Varje land hade tio jurymedlemmar med en röst var."]]],
+["Låten handlar om en vinnare. I vilket land vann gruppen Eurovision 1974?", ["Storbritannien", "Luxemburg", "Nederländerna", "Sverige"], "Tävlingen hölls i Brighton, och de vann med Waterloo."]]],
 [['1k8craCGpgs'],'Don’t Stop Believin’','Journey','80-talets mjukrock',[
 ['Vad ligger egentligen rakt söder om centrala Detroit?',['Windsor i Kanada','Toledo i Ohio','Eriesjön','Dearborn i Michigan'],'”South Detroit” finns inte. Steve Perry tyckte bara att det lät bäst.'],
 ['Från vilket band kom Jonathan Cain?',['The Babys','Styx','REO Speedwagon','Survivor'],'Där spelade han med John Waite.'],
@@ -190,62 +190,62 @@ var S=[
 ['Medförfattaren Cathy Dennis var också med och skrev vilken Britneylåt?',['Toxic','Womanizer','Stronger','Everytime'],'Toxic skrevs med svenska Bloodshy & Avant.'],
 ['Vilken artist ska ha tackat nej till låten före Kylie?',['Sophie Ellis-Bextor','Dannii Minogue','Geri Halliwell','Natalie Imbruglia'],'Även S Club 7 sägs ha fått erbjudandet.']]],
 [['Zi_XLOBDo_Y'],'Billie Jean','Michael Jackson','80-talspop och soul',[
-["Vem sjunger, och från vilket album kommer låten?", ["Michael Jackson, Thriller", "Michael Jackson, Off the Wall", "Michael Jackson, Bad", "Prince, Purple Rain"], "Låten är Billie Jean från 1982."],
+["Vem sjunger?", ["Michael Jackson", "Prince", "Stevie Wonder", "Lionel Richie"], "Låten är Billie Jean från 1982."],
 ["Artisten spelar Fågelskrämman i en filmmusikal från 1978. Vem spelar Dorothy?", ["Diana Ross", "Donna Summer", "Tina Turner", "Whitney Houston"], "Filmen är The Wiz."],
-["Titeln delar namn med tennisspelaren Billie Jean King. Vem besegrade hon i Könens kamp 1973?", ["Bobby Riggs", "Jimmy Connors", "Rod Laver", "Ilie Năstase"], "Matchen sågs av omkring 90 miljoner tv-tittare."]]],
+["Titeln delar namn med Billie Jean King. I vilken sport är hon en legendar?", ["Tennis", "Golf", "Simning", "Friidrott"], "Hon vann 39 Grand Slam-titlar och slog Bobby Riggs i Könens kamp 1973."]]],
 /* Önskelåtar (index 17 och uppåt) prioriteras i urvalet. */
 [['gYjB4ShXVyo','CfrfXSsp0wY'],'Färger i en vind','Heléne Lundström, ur Pocahontas','Disney på svenska',[
-["Vilken Disneyfilm kommer låten ifrån, och vilket år hade den premiär?", ["Pocahontas, 1995", "Mulan, 1998", "Lejonkungen, 1994", "Ringaren i Notre Dame, 1996"], "Låten är Färger i en vind, sjungen av Heléne Lundström."],
+["Vilken Disneyfilm kommer låten ifrån?", ["Pocahontas", "Mulan", "Lejonkungen", "Ringaren i Notre Dame"], "Låten är Färger i en vind, sjungen av Heléne Lundström."],
 ["Filmens kompositör har vunnit åtta Oscars. Vad heter han?", ["Alan Menken", "Hans Zimmer", "Elton John", "Randy Newman"], "Två av dem fick han för just den här filmen."],
-["Låten handlar om vinden. Vid vilken vindhastighet börjar det räknas som orkan?", ["32,7 m/s", "24,5 m/s", "28,5 m/s", "40,0 m/s"], "Det motsvarar 12 på Beaufortskalan."]]],
+["Låten handlar om vinden. Vad mäter man med Beaufortskalan?", ["Vindstyrka", "Jordbävningar", "Våghöjd", "Lufttryck"], "Skalan går från 0, stiltje, till 12, orkan."]]],
 [['kSNmiOGTP8E','pF13ssJPMv8','W5SGEJapr74'],'Skönheten och odjuret','Tommy Körberg och Sofia Källgren','Disney på svenska',[
-["Vilka två sjunger duetten?", ["Tommy Körberg och Sofia Källgren", "Peter Jöback och Helen Sjöholm", "Björn Skifs och Karin Glenmark", "Anders Glenmark och Lisa Nilsson"], "Låten är Skönheten och odjuret från 1991."],
+["Vilken svensk sångare sjunger duetten med Sofia Källgren?", ["Tommy Körberg", "Peter Jöback", "Björn Skifs", "Anders Glenmark"], "Låten är Skönheten och odjuret från 1991."],
 ["Den manlige sångaren har tävlat i Eurovision två gånger. Med vilken låt första gången, 1969?", ["Judy, min vän", "Stad i ljus", "Sommaren som aldrig säger nej", "Det börjar verka kärlek, banne mej"], "Stad i ljus var hans andra bidrag, 1988."],
-["Sagan är fransk. Vilket år stormades Bastiljen?", ["1789", "1776", "1799", "1815"], "Den 14 juli är sedan dess Frankrikes nationaldag."]]],
+["Sagan utspelar sig i Frankrike. Vilken flod rinner genom Paris?", ["Seine", "Loire", "Rhône", "Donau"], "Seine mynnar i Engelska kanalen."]]],
 [['f5qICl3Fr3w','AVL9jNxj7z8'],'What You Waiting For?','Gwen Stefani','2000-talspop',[
-["Vem sjunger, och vilket band slog hon igenom med?", ["Gwen Stefani, No Doubt", "Fergie, The Black Eyed Peas", "Shirley Manson, Garbage", "Nina Persson, The Cardigans"], "Låten är What You Waiting For? från 2004."],
+["Vem sjunger?", ["Gwen Stefani", "Fergie", "Nelly Furtado", "Kelis"], "Låten är What You Waiting For? från 2004."],
 ["Sångerskan spelar Jean Harlow i en film från 2004. Vem fick en Oscar för rollen som Katharine Hepburn i samma film?", ["Cate Blanchett", "Kate Beckinsale", "Nicole Kidman", "Gwyneth Paltrow"], "Filmen är The Aviator. Kate Beckinsale spelar Ava Gardner."],
-["I låten tickar en klocka. Hur många tidszoner har Kina officiellt?", ["En", "Tre", "Fyra", "Fem"], "Hela landet följer Pekingtid, trots att det är lika brett som USA."]]],
+["I låten tickar en klocka. Vad heter klocktornet vid parlamentet i London sedan 2012?", ["Elizabeth Tower", "Victoria Tower", "Big Ben Tower", "St Stephen’s Tower"], "Big Ben är egentligen namnet på den stora klockan i tornet."]]],
 [['XpqqjU7u5Yc'],'How Deep Is Your Love','Bee Gees','Disco',[
-["Vilken grupp sjunger, och från vilket år är låten?", ["Bee Gees, 1977", "Bee Gees, 1979", "Chicago, 1977", "Hall & Oates, 1979"], "Låten är How Deep Is Your Love."],
+["Vilken grupp sjunger?", ["Bee Gees", "Chicago", "The Carpenters", "Hall & Oates"], "Låten är How Deep Is Your Love från 1977."],
 ["Låten är med i en discofilm från 1977. Vad heter huvudpersonen som John Travolta spelar?", ["Tony Manero", "Danny Zuko", "Vincent Vega", "Tony Montana"], "Filmen är Saturday Night Fever."],
-["Låten frågar hur djupt något är. Hur djup är Marianergraven, världshavens djupaste plats?", ["Omkring 11 000 meter", "Omkring 8 800 meter", "Omkring 6 500 meter", "Omkring 14 000 meter"], "Mount Everest skulle få plats med god marginal."]]],
+["Låten frågar hur djupt något är. I vilket hav ligger världens djupaste punkt?", ["Stilla havet", "Atlanten", "Indiska oceanen", "Norra ishavet"], "Marianergraven är nästan elva kilometer djup."]]],
 [['RIZdjT1472Y'],'Human','The Killers','Indierock',[
-["Vilket band spelar, och vad heter sångaren?", ["The Killers, Brandon Flowers", "Keane, Tom Chaplin", "Snow Patrol, Gary Lightbody", "Kaiser Chiefs, Ricky Wilson"], "Låten är Human från 2008."],
+["Vilket band spelar?", ["The Killers", "Keane", "Snow Patrol", "Kaiser Chiefs"], "Låten är Human från 2008."],
 ["Bandets andra album är döpt efter ett kasino i hemstaden. Vad heter albumet?", ["Sam’s Town", "Golden Nugget", "Caesars Palace", "The Mirage"], "Bandet kommer från Las Vegas."],
-["Låten handlar om att vara människa. Hur många ben har en vuxen människa?", ["206", "186", "226", "256"], "En nyfödd har omkring 300, som sedan växer ihop."]]],
+["Låten handlar om att vara människa. Hur många kromosomer har en människa normalt?", ["46", "23", "44", "48"], "De sitter i 23 par. Schimpanser har 48."]]],
 [['QUvVdTlA23w'],'Sweet Dreams','Marilyn Manson','Industrimetall',[
-["Vem gör den här covern, och vad heter han egentligen?", ["Marilyn Manson, Brian Warner", "Rob Zombie, Robert Cummings", "Alice Cooper, Vincent Furnier", "Trent Reznor, Michael Reznor"], "Låten är Sweet Dreams, i hans version från 1995. Originalet gjorde Eurythmics 1983."],
+["Vem gör den här covern?", ["Marilyn Manson", "Rob Zombie", "Nine Inch Nails", "Alice Cooper"], "Låten är Sweet Dreams, i hans version från 1995. Originalet gjorde Eurythmics 1983."],
 ["En seglivad skolgårdsmyt påstod att artisten som barn spelade den nördige bästisen i en tv-serie. Vilken?", ["En härlig tid", "Huset fullt", "Fresh Prince i Bel-Air", "Beverly Hills"], "Myten är falsk. Paul i En härlig tid spelades av Josh Saviano, som senare blev jurist."],
-["Låten handlar om drömmar. I vilken sömnfas drömmer vi som livligast?", ["REM-sömnen", "Djupsömnen", "Insomningen", "Den lätta sömnen"], "REM står för rapid eye movement, snabba ögonrörelser."]]],
+["Låten handlar om drömmar. Vilket hormon gör oss sömniga när det blir mörkt?", ["Melatonin", "Adrenalin", "Insulin", "Dopamin"], "Det bildas i tallkottkörteln i hjärnan."]]],
 [['5anLPw0Efmo'],'My Immortal','Evanescence','Gotisk rock',[
-["Vilket band spelar, och vad heter sångerskan?", ["Evanescence, Amy Lee", "Within Temptation, Sharon den Adel", "Nightwish, Tarja Turunen", "Paramore, Hayley Williams"], "Låten är My Immortal från 2003."],
+["Vilket band spelar?", ["Evanescence", "Within Temptation", "Nightwish", "Paramore"], "Låten är My Immortal från 2003."],
 ["Bandet slog igenom med en superhjältefilm från 2003 med Ben Affleck i huvudrollen. Vem spelar Elektra i filmen?", ["Jennifer Garner", "Jessica Alba", "Halle Berry", "Kate Beckinsale"], "Filmen är Daredevil, med Bring Me to Life på soundtracket."],
-["Titeln handlar om odödlighet. Vad hette Akilles mor, som doppade honom i floden Styx?", ["Thetis", "Hera", "Hekabe", "Penelope"], "Hon höll honom i hälen, som därför förblev sårbar."]]],
+["Titeln handlar om odödlighet. Var var den nästan odödlige Akilles sårbar?", ["I hälen", "I knät", "I hjärtat", "I ögat"], "Därav uttrycket akilleshäl."]]],
 [['2s3iGpDqQpQ'],'Falling Away from Me','Korn','Nu metal',[
-["Vilket band spelar, och vad heter sångaren?", ["Korn, Jonathan Davis", "Limp Bizkit, Fred Durst", "Slipknot, Corey Taylor", "Deftones, Chino Moreno"], "Låten är Falling Away from Me från 1999."],
+["Vilket band spelar?", ["Korn", "Limp Bizkit", "Slipknot", "Deftones"], "Låten är Falling Away from Me från 1999."],
 ["Bandet gästade South Park 1999. Vilken tecknad klassiker driver avsnittet med?", ["Scooby-Doo", "Familjen Flinta", "Turtles", "Tom och Jerry"], "Bandet löser ett spökmysterium i en skåpbil."],
-["Låten handlar om att falla. Hur stor är tyngdaccelerationen vid jordytan?", ["9,8 m/s²", "8,9 m/s²", "6,7 m/s²", "12,4 m/s²"], "På månen är den bara 1,6 m/s²."]]],
+["Låten handlar om att falla. Vem sägs ha kommit på gravitationen av ett fallande äpple?", ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Johannes Kepler"], "Om äpplet verkligen föll i huvudet på honom är mer osäkert."]]],
 [['p3j2NYZ8FKs'],'West End Girls','Pet Shop Boys','Synthpop',[
-["Vilken duo ligger bakom låten, och vilka är medlemmarna?", ["Pet Shop Boys: Neil Tennant och Chris Lowe", "Erasure: Andy Bell och Vince Clarke", "Eurythmics: Annie Lennox och Dave Stewart", "Tears for Fears: Roland Orzabal och Curt Smith"], "Låten är West End Girls."],
+["Vilken duo ligger bakom låten?", ["Pet Shop Boys", "Erasure", "Eurythmics", "Tears for Fears"], "Låten är West End Girls, etta i Storbritannien 1986."],
 ["Duon gjorde 1987 en duett med en sångerska som slog igenom på 60-talet. Vem?", ["Dusty Springfield", "Petula Clark", "Cilla Black", "Lulu"], "Duetten heter What Have I Done to Deserve This?"],
-["Låten utspelar sig i London. Vilken är stadens äldsta tunnelbanelinje?", ["Metropolitan line", "Central line", "Piccadilly line", "Northern line"], "Den öppnade 1863 och var världens första tunnelbana."]]],
+["Låten utspelar sig i Londons teaterkvarter. Vad heter motsvarigheten i New York?", ["Broadway", "Hollywood", "Wall Street", "Soho"], "Londons teaterkvarter heter West End."]]],
 [['Oe9VB8t3m2w','j8fHNdrZTSI'],'It’s All Coming Back to Me Now','Céline Dion','Powerballad',[
-["Vem sjunger, och vem skrev låten?", ["Céline Dion, Jim Steinman", "Mariah Carey, Walter Afanasieff", "Whitney Houston, Dolly Parton", "Barbra Streisand, Andrew Lloyd Webber"], "Låten är It’s All Coming Back to Me Now från 1996."],
+["Vem sjunger?", ["Céline Dion", "Mariah Carey", "Whitney Houston", "Barbra Streisand"], "Låten är It’s All Coming Back to Me Now från 1996."],
 ["Sångerskan sjunger ledmotivet till en film som vann elva Oscars 1998. Vilken äldre film hade redan samma rekord?", ["Ben-Hur", "Borta med vinden", "Schindler’s List", "Lawrence av Arabien"], "Filmen är Titanic. Sagan om konungens återkomst nådde också elva."],
-["Låten sjunger om iskalla nätter. Vilken är den lägsta temperatur som uppmätts i Sverige?", ["−52,6 grader", "−44,0 grader", "−48,9 grader", "−56,3 grader"], "Rekordet sattes i Vuoggatjålme i Lappland 1966."]]],
+["Sångerskan vann Eurovision 1988, men inte för sitt hemland Kanada. För vilket land?", ["Schweiz", "Frankrike", "Belgien", "Luxemburg"], "Hon vann med en enda poängs marginal."]]],
 [['UCCyoocDxBA'],'Helena','My Chemical Romance','Emo',[
-["Vilket band spelar, och vad heter sångaren?", ["My Chemical Romance, Gerard Way", "Fall Out Boy, Patrick Stump", "Panic! at the Disco, Brendon Urie", "The Used, Bert McCracken"], "Låten är Helena från 2004."],
+["Vilket band spelar?", ["My Chemical Romance", "Fall Out Boy", "Panic! at the Disco", "The Used"], "Låten är Helena från 2004."],
 ["Sångaren skapade en serietidning som blev Netflixserie 2019. Vem har en av huvudrollerna i den?", ["Elliot Page", "Millie Bobby Brown", "Tom Ellis", "Henry Cavill"], "Serien är The Umbrella Academy."],
-["Titeln är ett kvinnonamn, som också bärs av ön dit Napoleon förvisades 1815. I vilket hav ligger ön?", ["Sydatlanten", "Indiska oceanen", "Medelhavet", "Karibiska havet"], "Sankt Helena ligger nästan 2 000 kilometer från Afrikas kust."]]],
+["Titeln är ett kvinnonamn. Det bär också ön dit Napoleon förvisades 1815. Vilken?", ["Sankt Helena", "Elba", "Korsika", "Malta"], "Elba var hans första exil. Från Sankt Helena kom han aldrig tillbaka."]]],
 [['dGR65RWwzg8'],'I’m with You','Avril Lavigne','Poprock',[
-["Vem sjunger, och vad heter debutalbumet som låten kommer från?", ["Avril Lavigne, Let Go", "Michelle Branch, The Spirit Room", "Kelly Clarkson, Thankful", "Vanessa Carlton, Be Not Nobody"], "Låten är I’m with You från 2002."],
+["Vem sjunger?", ["Avril Lavigne", "Michelle Branch", "Kelly Clarkson", "Alanis Morissette"], "Låten är I’m with You från 2002."],
 ["Sångerskan gör en röst i den animerade filmen På andra sidan häcken. Vilket djur spelar hon?", ["En pungråtta", "En tvättbjörn", "En skunk", "En ekorre"], "Hon spelar pungråttan Heather."],
-["Sångerskan kommer från Kanada. Hur många provinser har landet?", ["Tio", "Åtta", "Tolv", "Tretton"], "Dessutom finns tre territorier."]]],
+["Sångerskan kommer från Kanada. Vad heter landets huvudstad?", ["Ottawa", "Toronto", "Montréal", "Vancouver"], "Toronto är störst, men Ottawa är huvudstad."]]],
 [['IcrbM1l_BoI'],'Wake Me Up','Avicii','EDM',[
-["Vilken svensk artist ligger bakom låten, och vad hette han egentligen?", ["Avicii, Tim Bergling", "Alesso, Alessandro Lindblad", "Basshunter, Jonas Altberg", "Axwell, Axel Hedfors"], "Låten är Wake Me Up från 2013."],
+["Vilken svensk artist ligger bakom låten?", ["Avicii", "Swedish House Mafia", "Alesso", "Basshunter"], "Låten är Wake Me Up från 2013."],
 ["Sångaren på låten hade 2010 en egen hit som blev signatur till en tv-serie. Vilken låt?", ["I Need a Dollar", "Ain’t No Sunshine", "Crazy", "Happy"], "Sångaren är Aloe Blacc, och serien hette How to Make It in America."],
-["Låten handlar om att vakna. Hur länge sov Rip Van Winkle i den klassiska novellen?", ["Tjugo år", "Sju år", "Fyrtio år", "Hundra år"], "Hundra år sov Törnrosa."]]]
+["Låten handlar om att vakna. Hur länge sov Törnrosa enligt sagan?", ["Hundra år", "Sju år", "Tusen år", "Ett år"], "Hela slottet somnade samtidigt som hon."]]]
 ];
 </script>
 <script>
