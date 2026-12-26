@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Musikquiz för finsmakare</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Enkel CSS med flit: ska fungera i äldre TV-webbläsare. 1rem räknas ut i skriptet så att allt ryms på skärmen. */
+*{box-sizing:border-box}
+html,body{margin:0;background:#8f1230;color:#fff3e2}
+body{font:500 1.3rem/1.35 Archivo,Arial,sans-serif;overflow-x:hidden}
+h1,h2,.big{font-family:"Archivo Black",Arial Black,Arial,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:700 1.35rem/1.2 Archivo,Arial,sans-serif;color:inherit}
+button{background:#5f0a20;border:.2rem solid transparent;border-radius:.7rem;padding:.8rem 1.3rem;min-height:44px;cursor:pointer;text-align:left}
+button:focus,input:focus{outline:.35rem solid #fff3e2;outline-offset:.15rem}
+button.main{background:#ffc9d6;color:#4a0618}
+button.on{background:#fff3e2;color:#4a0618}
+[hidden]{display:none!important}
+#start{position:relative;min-height:100vh;overflow:hidden;padding:1.4rem 5rem 1rem}
+#start>div{position:relative;width:43rem;max-width:100%}
+#start h1{font-size:4.8rem}
+#start p{margin:.9rem 0 1.1rem;max-width:36rem}
+.lab{font-weight:700;margin:.8rem 0 .5rem}
+.row button,.row input{margin:0 .7rem .7rem 0}
+.row input{width:9.4rem;background:#5f0a20;border:0;border-radius:.7rem;padding:.8rem 1rem;min-height:44px}
+#go{font-size:1.8rem;padding:1.1rem 2.4rem;margin-top:1rem}
+#vinyl{position:absolute!important;right:-9rem;top:3.5rem;width:38rem!important;height:38rem;max-width:none!important}
+#game{padding:1.2rem 2rem;height:45rem;position:relative}
+#top{display:flex;justify-content:space-between;align-items:center;height:4.6rem}
+#pos{font-weight:700}
+#score{display:flex}
+#score div{background:#5f0a20;border-radius:.7rem;padding:.5rem 1.1rem;margin-left:.7rem;font-weight:700;white-space:nowrap}
+#score .turn{background:#fff3e2;color:#4a0618}
+#mid{display:flex;margin-top:.6rem}
+#left{width:43rem;flex:none;margin-right:2rem}
+#vid{position:relative;width:43rem;height:24.2rem;background:#1d0209;border-radius:.7rem;overflow:hidden}
+#vid iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+#err{position:absolute;left:0;right:0;top:0;bottom:0;padding:7rem 4rem;text-align:center;background:#1d0209}
+#err a{color:#ffc9d6}
+#song{font-size:2.3rem;margin-top:1.1rem}
+#art{margin:.3rem 0 1rem}
+#ctl button{margin-right:.7rem}
+#right{flex:1;min-width:0}
+#who{font-weight:700;color:#ffc9d6;min-height:1.8rem}
+#q{font-size:1.85rem;line-height:1.2;margin:.5rem 0 1.1rem;font-family:Archivo,Arial,sans-serif;font-weight:700}
+#opts button{display:block;width:100%;margin-bottom:.65rem;font-size:1.45rem}
+#opts .bad{background:none;border-color:#5f0a20;text-decoration:line-through;opacity:.75}
+#opts .good{background:#fff3e2;color:#4a0618}
+#fact{margin:.9rem 0;font-size:1.25rem}
+#fact b{display:block;font-size:1.5rem}
+#end{padding:4rem 5rem;min-height:100vh}
+#end h1{font-size:4.6rem;margin-bottom:2rem}
+.res{display:flex;align-items:center;margin-bottom:1rem;font-size:1.8rem;font-weight:700}
+.res span{width:14rem;flex:none;overflow:hidden;text-overflow:ellipsis}
+.res i{display:block;height:3.4rem;background:#ffc9d6;border-radius:.5rem;min-width:.4rem}
+.res em{font-style:normal;margin-left:1rem;white-space:nowrap}
+#end button{margin:1.5rem .7rem 0 0}
+body.phone #start{padding:1.6rem 1.1rem}body.phone #start h1{font-size:2.7rem}
+body.phone #vinyl{position:relative!important;right:auto;top:auto;width:17rem!important;height:17rem;margin:0 auto 1.4rem}
+body.phone{font-size:1.05rem}body.phone button,body.phone input{font-size:1.05rem}
+body.phone #game{padding:.8rem 1rem 2rem;height:auto}body.phone #top{display:block;height:auto}
+body.phone #score{flex-wrap:wrap;margin:.5rem 0}body.phone #score div{margin:0 .4rem .4rem 0;font-size:.95rem}
+body.phone #mid{display:block}body.phone #left{width:100%}body.phone #vid{width:100%;height:56vw}
+body.phone #err{padding:2.5rem 1rem}
+body.phone #song{font-size:1.4rem}body.phone #q{font-size:1.35rem}body.phone #fact{font-size:1.05rem}
+body.phone #ctl button{margin-bottom:.5rem}body.phone #right{margin-top:1rem}
+body.phone #end{padding:2rem 1.1rem}body.phone #end h1{font-size:2.4rem}
+body.phone .res{font-size:1.1rem}body.phone .res span{width:6rem}
+@media(prefers-reduced-motion:no-preference){#vinyl g{animation:s 9s linear infinite;transform-origin:200px 200px}@keyframes s{to{transform:rotate(360deg)}}}
+</style></head><body>
+<section id="start">
+<svg id="vinyl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="198" fill="#1d0209"/><g fill="none"><g stroke="#4a1424" stroke-width="1.5"><circle cx="200" cy="200" r="184"/><circle cx="200" cy="200" r="172"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="142"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="118"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="88"/></g><path d="M200 200L95 32A198 198 0 0 1 168 5zM200 200l105 168a198 198 0 0 1-73 27z" fill="#5b2636" opacity=".55"/><circle cx="200" cy="200" r="70" fill="#ffc9d6"/><path d="M130 200a70 70 0 0 1 140 0z" fill="#fff3e2"/><path d="M186 160v52a14 11 0 1 0 6 9v-41l28-7v31a14 11 0 1 0 6 9v-62z" fill="#8f1230"/><circle cx="200" cy="240" r="5" fill="#1d0209"/></g></svg>
+<div><h1>Musikquiz för finsmakare</h1>
+<p>Titta på videon och svara på tre kluriga frågor per låt. Rätt ger 2 poäng. Vid fel får nästa lag chansen på 1 poäng.</p>
+<div class="lab">Antal lag</div><div class="row" id="nT"></div>
+<div class="lab">Lagnamn (går bra att lämna)</div><div class="row" id="names"></div>
+<div class="lab">Antal låtar</div><div class="row" id="nS"></div>
+<button class="main" id="go">Starta quizet</button> <button id="resume" hidden>Fortsätt förra spelet</button></div>
+</section>
+<section id="game" hidden>
+<div id="top"><div id="pos"></div><div id="score"></div></div>
+<div id="mid"><div id="left"><div id="vid"><div id="yt"></div><div id="err" hidden></div></div>
+<h2 id="song"></h2><div id="art"></div>
+<div id="ctl"><button id="play">Pausa eller spela</button><button id="again">Från början</button><button id="skip">Hoppa över låten</button></div></div>
+<div id="right"><div id="who"></div><h2 id="q"></h2><div id="opts"></div><div id="fact" aria-live="polite"></div><button class="main" id="next" hidden>Nästa fråga</button></div></div>
+</section>
+<section id="end" hidden><h1 id="win"></h1><div id="res"></div><button class="main" id="re">Spela igen</button></section>
+<script>
+/* Varje låt: videor (reserv efter den första), titel, artist, genre, frågor. Första alternativet är alltid rätt; ordningen blandas i spelet. */
+var S=[
+[['Gs069dndIYk','AWXub7E5moM'],'September','Earth, Wind & Fire','Disco',[
+['Vem skrev låten tillsammans med Maurice White och Al McKay?',['Allee Willis','Carole Bayer Sager','Valerie Simpson','Diane Warren'],'Willis avskydde först nonsensorden i refrängen, men White vägrade byta ut dem.'],
+['Samma medförfattare var senare med och skrev vilket tv-seriesignum?',['Vänner','Skål','Pantertanter','Huset fullt'],'Allee Willis var med och skrev I’ll Be There for You.'],
+['Vilket instrument gjorde Maurice White till gruppens signum?',['Kalimba','Marimba','Vibrafon','Steelpan'],'Kalimban, ett tumpiano, gav också namn åt hans produktionsbolag.']]],
+[['aGSKrC7dGcY'],'Enjoy the Silence','Depeche Mode','Synthpop',[
+['Vilket instrument bar upp Martin Gores långsamma demo?',['Harmonium','Cello','Akustisk gitarr','Cembalo'],'Alan Wilder och Flood såg danslåten i den stillsamma balladen.'],
+['Vilken bok inspirerade videons vandrande kung?',['Lille prinsen','Alice i Underlandet','Kung Lear','Don Quijote'],'Kungen letar efter en stilla plats att fälla upp sin solstol på.'],
+['Videons regissör långfilmsdebuterade 2007 med en film om vilken sångare?',['Ian Curtis','Nick Drake','Kurt Cobain','Syd Barrett'],'Anton Corbijn gjorde Control, om Joy Divisions sångare.']]],
+[['lcOxhH8N3Bo'],'Total Eclipse of the Heart','Bonnie Tyler','80-talsrock',[
+['Vem sjunger de manliga ”Turn around”-partierna på skivan?',['Rory Dodd','Meat Loaf','Jim Steinman','Paul Young'],'Dodd körade även på Meat Loafs Bat Out of Hell.'],
+['Vilka två medlemmar ur E Street Band spelar på inspelningen?',['Roy Bittan och Max Weinberg','Garry Tallent och Danny Federici','Nils Lofgren och Clarence Clemons','Steven Van Zandt och Patti Scialfa'],'Bittan spelar piano och Weinberg trummor.'],
+['I vilken musikal återanvände Jim Steinman låten?',['Tanz der Vampire','Whistle Down the Wind','Jekyll & Hyde','Rocky Horror Show'],'Passande nog, för låten började som en kärlekssång för vampyrer.']]],
+[['JkK8g6FMEXE'],'I Don’t Want to Miss a Thing','Aerosmith','Powerballad från film',[
+['Vilket par i en tv-intervju gav Diane Warren idén till låten?',['James Brolin och Barbra Streisand','Bruce Willis och Demi Moore','Tom Hanks och Rita Wilson','Kurt Russell och Goldie Hawn'],'Brolin sa att han saknade Streisand även när de sov.'],
+['Vilken artist föreställde sig Warren när hon skrev den?',['Céline Dion','Toni Braxton','Whitney Houston','LeAnn Rimes'],'I stället blev det Aerosmiths första och enda etta på Billboard Hot 100.'],
+['Vilken artist tog sin cover till toppen av Billboards countrylista?',['Mark Chesnutt','Garth Brooks','Tim McGraw','Alan Jackson'],'Hans version kom redan samma år som originalet, 1998.']]],
+[['PWgvGjAhvIw'],'Hey Ya!','Outkast','2000-talspop',[
+['Hur många figurer spelar André 3000 i videon?',['Åtta','Fem','Sex','Tolv'],'Alla i det påhittade bandet The Love Below spelas av honom.'],
+['Vilken taktart bryter av mot låtens 4/4?',['2/4','3/4','5/4','7/8'],'En enda kort takt i varje varv gör att man lätt klappar fel.'],
+['Vilket tv-framträdande är videon en lek med?',['The Beatles hos Ed Sullivan','Elvis på NBC 1968','Jackson 5 på Motown 25','The Doors hos Ed Sullivan'],'Videon flyttar 1964 till London och byter roller på bandet och publiken.']]],
+[['ENjrq6iMs9M','LyjUiGvWb70'],'Slå dig fri','Annika Herlitz, ur Frost','Disney på svenska',[
+['Vad ändrades i filmen på grund av låten?',['Elsa var tänkt som skurk','Anna var tänkt som drottning','Olof var tänkt som människa','Hans var tänkt som hjälte'],'Låten gjorde Elsa så sympatisk att manuset fick skrivas om.'],
+['Låtskrivaren Robert Lopez var också med och skapade vilken musikal?',['The Book of Mormon','Dear Evan Hansen','Hamilton','Wicked'],'Han ligger även bakom Avenue Q.'],
+['För vilken film vann låtskrivarparet sin andra Oscar?',['Coco','Vaiana','Encanto','Trassel'],'Kristen Anderson-Lopez och Robert Lopez vann 2018 med Remember Me.']]],
+[['vc6vs-l5dkc'],'I Write Sins Not Tragedies','Panic! at the Disco','Emo',[
+['Titeln anspelar på en rad ur vilken roman?',['Shampoo Planet','Fight Club','American Psycho','High Fidelity'],'Boken från 1992 är skriven av Douglas Coupland.'],
+['Vilken sällskapstrupp gästar bröllopet i videon?',['Lucent Dossier','Cirque Berzerk','The Tiger Lillies','Circus Contraption'],'Truppen från Los Angeles följde också med på turné.'],
+['Vilket pris tog videon hem på MTV Video Music Awards 2006?',['Årets video','Bästa regi','Bästa rockvideo','Bästa nykomling'],'De slog bland andra Madonna, Shakira och Red Hot Chili Peppers.']]],
+[['9Ht5RZpzPqw'],'All the Small Things','blink-182','Poppunk',[
+['Vem producerade låten?',['Jerry Finn','Butch Vig','Rob Cavallo','Neal Avron'],'Finn arbetade även med Green Day, Sum 41 och Morrissey.'],
+['Vem regisserade videon?',['Marcos Siega','Joseph Kahn','Spike Jonze','Wayne Isham'],'Han parodierade pojkbandens och popstjärnornas videor och regisserade senare tv-serier.'],
+['Vem var bandets trummis före Travis Barker?',['Scott Raynor','Brooks Wackerman','Atom Willard','Tré Cool'],'Barker kom från The Aquabats och tog över 1998.']]],
+[['CSvFpBOe8eY'],'Chop Suey!','System of a Down','Nu metal',[
+['Vad hette bandet som System of a Down växte fram ur?',['Soil','Sludge','Scars','Spirit'],'Serj Tankian, Daron Malakian och Shavo Odadjian möttes där.'],
+['I vilken stad föddes Serj Tankian?',['Beirut','Jerevan','Los Angeles','Teheran'],'Familjen flyttade från Libanon till Los Angeles när han var barn.'],
+['Vem producerade låten tillsammans med Daron Malakian?',['Rick Rubin','Ross Robinson','Terry Date','Bob Rock'],'Det sägs att Rubin fick Tankian att slå upp en slumpvis bok när en text saknades.']]],
+[['W3q8Od5qJio'],'Du hast','Rammstein','Industrimetall',[
+['Vilken svensk producerade låten med bandet?',['Jacob Hellner','Peter Tägtgren','Tomas Skogsberg','Fredrik Nordström'],'Hellner hade dessförinnan arbetat med Clawfinger.'],
+['Vilket filmsoundtrack finns låten på?',['The Matrix','Blade','Lost Highway','Spawn'],'På Lost Highway ligger i stället två andra Rammsteinlåtar.'],
+['Vilken konstnär gjorde omslagsbilderna till albumet Sehnsucht?',['Gottfried Helnwein','H.R. Giger','Joel-Peter Witkin','Anselm Kiefer'],'Österrikaren porträtterade medlemmarna med metallföremål i ansiktet.']]],
+[['gAh9NRGNhUU'],'Hard Rock Hallelujah','Lordi','Finsk rock',[
+['Hur många poäng fick Lordi i finalen, då nytt rekord?',['292','246','318','387'],'Rekordet stod sig tills Alexander Rybak vann 2009.'],
+['Vad heter Mr Lordi i verkligheten?',['Tomi Putaansuu','Ville Valo','Lauri Ylönen','Jari Mäenpää'],'Han syr och formger bandets dräkter själv.'],
+['Vilken stad kommer han från?',['Rovaniemi','Uleåborg','Tammerfors','Vasa'],'Staden har ett torg uppkallat efter bandet.']]],
+[['pK7egZaT3hs'],'I Bet You Look Good on the Dancefloor','Arctic Monkeys','Indierock',[
+['Debutalbumets titel är hämtad ur vilken film?',['Saturday Night and Sunday Morning','Kes','Quadrophenia','A Taste of Honey'],'Repliken sägs av Albert Finneys rollfigur i filmen från 1960.'],
+['Vem spelade bas på låten?',['Andy Nicholson','Nick O’Malley','Jamie Cook','Miles Kane'],'Nicholson lämnade bandet 2006 och ersattes av O’Malley.'],
+['Producenten Jim Abbiss låg också bakom flera spår på vilken debut?',['Adele – 19','Duffy – Rockferry','Amy Winehouse – Frank','Florence + The Machine – Lungs'],'Han arbetade även med Kasabian.']]],
+[['1y6smkh6c-0'],'Don’t You Worry Child','Swedish House Mafia','EDM',[
+['I vilken stad föddes Steve Angello?',['Aten','Stockholm','Thessaloniki','Milano'],'Han växte upp i Stockholm.'],
+['Angello och Ingrosso hade 2006 hiten Tell Me Why som Supermode. Vilken grupp lånade de texten från?',['Bronski Beat','Erasure','Soft Cell','Yazoo'],'Texten kommer från Why? och Smalltown Boy.'],
+['Vilken arena blev trion 2011 den första houseakten att vara huvudnummer på?',['Madison Square Garden','Wembley Stadium','Hollywood Bowl','Red Rocks'],'Biljetterna tog slut på några minuter.']]],
+[['4NRXx6U8ABQ'],'Blinding Lights','The Weeknd','Modern pop',[
+['Vilket band spelade medförfattaren Oscar Holter i?',['Necro Facility','Covenant','Spetsnaz','Kite'],'Bakgrunden i svensk electroindustri hörs i syntarna.'],
+['Vilken låt förlorade 2021 titeln som tidernas största på Billboard Hot 100?',['The Twist','Smooth','Uptown Funk','Hey Jude'],'Chubby Checkers låt hade toppat den samlade listan sedan 2008.'],
+['Vilken låt gick först om rekordet på 90 veckor på Hot 100?',['Heat Waves','Levitating','Stay','Radioactive'],'Glass Animals klättrade förbi hösten 2022.']]],
+[['UxxajLWwzqY'],'I Love It','Icona Pop','Svensk pop',[
+['Producenten Patrik Berger gjorde också vilken låt med Robyn?',['Dancing On My Own','With Every Heartbeat','Call Your Girlfriend','Hang With Me'],'With Every Heartbeat är gjord med Kleerup.'],
+['Under vilket artistnamn är medproducenten Linus Eklöw känd?',['Style of Eye','Kleerup','Eric Prydz','Rebecca & Fiona'],'Namnet kommer igen på flera svenska klubbspår.'],
+['Vilken tv-serie gav låten ett stort lyft i USA?',['Girls','Gossip Girl','Glee','New Girl'],'Lena Dunhams rollfigur dansar till den i andra säsongen.']]],
+[['92cwKCU8Z5c'],'The Winner Takes It All','ABBA','ABBA',[
+['Vad var låtens arbetstitel?',['The Story of My Life','Another Morning Without You','Number 1, Number 1','A Bit of Myself'],'Den första versionen var stelare och snabbare.'],
+['Var spelades videon in?',['Marstrand','Viggsö','Visby','Smögen'],'Lasse Hallström regisserade sommaren 1980.'],
+['Hur många listettor fick ABBA totalt i Storbritannien?',['Nio','Sju','Elva','Tolv'],'Den här blev nummer åtta och Super Trouper den sista.']]],
+[['1k8craCGpgs'],'Don’t Stop Believin’','Journey','80-talets mjukrock',[
+['Vad ligger egentligen rakt söder om centrala Detroit?',['Windsor i Kanada','Toledo i Ohio','Eriesjön','Dearborn i Michigan'],'”South Detroit” finns inte. Steve Perry tyckte bara att det lät bäst.'],
+['Från vilket band kom Jonathan Cain?',['The Babys','Styx','REO Speedwagon','Survivor'],'Där spelade han med John Waite.'],
+['I vilket band spelade Neal Schon innan Journey?',['Santana','Steve Miller Band','Jefferson Airplane','Grateful Dead'],'Han gick med som tonåring.']]],
+[['c18441Eh_WE'],'Can’t Get You Out of My Head','Kylie Minogue','Danspop',[
+['Låtskrivaren Rob Davis var gitarrist i vilket glamrockband?',['Mud','Slade','Sweet','Smokie'],'Mud hade bland annat hiten Tiger Feet.'],
+['Medförfattaren Cathy Dennis var också med och skrev vilken Britneylåt?',['Toxic','Womanizer','Stronger','Everytime'],'Toxic skrevs med svenska Bloodshy & Avant.'],
+['Vilken artist ska ha tackat nej till låten före Kylie?',['Sophie Ellis-Bextor','Dannii Minogue','Geri Halliwell','Natalie Imbruglia'],'Även S Club 7 sägs ha fått erbjudandet.']]],
+[['Zi_XLOBDo_Y'],'Billie Jean','Michael Jackson','80-talspop och soul',[
+['Vem spelar bas på inspelningen?',['Louis Johnson','Bernard Edwards','Marcus Miller','Nathan Watts'],'Han var ena halvan av The Brothers Johnson.'],
+['Bruce Swedien mixade låten 91 gånger. Vilken mix hamnade på skivan?',['Nummer 2','Nummer 91','Nummer 47','Nummer 13'],'Quincy Jones bad att få höra den tidiga mixen igen.'],
+['Vilken annan klassisk video har samma regissör?',['a-ha – Take On Me','Peter Gabriel – Sledgehammer','Madonna – Vogue','Michael Jackson – Thriller'],'Steve Barron gjorde båda.']]]
+];
+(function(){
+var $=function(i){return document.getElementById(i)},T=2,L=12,names=['Lag 1','Lag 2','Lag 3','Lag 4'],g=null,yt=null,ytReady=false,cur=-1,vi=0;
+function size(){var w=innerWidth,h=innerHeight,tv=w>h&&w>=700;document.documentElement.style.fontSize=(tv?Math.min(w/80,h/45):16)+'px';document.body.className=tv?'':'phone'}
+size();addEventListener('resize',size);
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function save(){try{localStorage.setItem('quiz1',JSON.stringify(g))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('quiz1'))}catch(e){return null}}
+function show(id){['start','game','end'].forEach(function(x){$(x).hidden=x!==id});scrollTo(0,0)}
+function btn(p,t,on,f){var b=document.createElement('button');b.textContent=t;if(on)b.className='on';b.onclick=f;p.appendChild(b);return b}
+function setup(foc){
+ var a=$('nT'),b=$('nS'),n=$('names'),k;a.innerHTML=b.innerHTML=n.innerHTML='';
+ [1,2,3,4].forEach(function(i){k=btn(a,''+i,i===T,function(){T=i;setup('t')});k.setAttribute('aria-pressed',i===T);if(foc==='t'&&i===T)k.focus()});
+ [8,12,16].forEach(function(i){k=btn(b,i+' låtar',i===L,function(){L=i;setup('s')});k.setAttribute('aria-pressed',i===L);if(foc==='s'&&i===L)k.focus()});
+ for(var i=0;i<T;i++)(function(i){var x=document.createElement('input');x.id='name'+i;x.maxLength=12;x.value=names[i];x.setAttribute('aria-label','Namn på lag '+(i+1));x.oninput=function(){names[i]=x.value};n.appendChild(x)})(i);
+}
+function start(){
+ var ids=mix(S.map(function(_,i){return i})).slice(0,L);
+ g={n:names.slice(0,T).map(function(x,i){return x.trim()||'Lag '+(i+1)}),p:[0,0,0,0].slice(0,T),s:ids,o:ids.map(function(){return[0,1,2].map(function(){return mix([0,1,2,3])})}),i:0,q:0,w:[],d:0};
+ save();cur=-1;show('game');draw();
+}
+function turn(){return(g.i*3+g.q+g.w.length)%g.n.length}
+function draw(){
+ var s=S[g.s[g.i]],q=s[4][g.q],done=g.d,solo=g.n.length===1,t=turn();
+ $('pos').textContent='Låt '+(g.i+1)+' av '+g.s.length+', fråga '+(g.q+1)+' av 3';
+ $('song').textContent=s[1];$('art').textContent=s[2]+' · '+s[3];
+ $('score').innerHTML='';g.n.forEach(function(n,i){var d=document.createElement('div');d.textContent=n+' '+g.p[i];if(!done&&i===t)d.className='turn';$('score').appendChild(d)});
+ $('who').textContent=done?'':g.w.length?(solo?'Fel. Ett försök till för 1 poäng':'Fel! '+g.n[t]+' får chansen på 1 poäng'):g.n[t]+' svarar för 2 poäng';
+ $('q').textContent=q[0];var o=$('opts');o.innerHTML='';
+ g.o[g.i][g.q].forEach(function(k){var b=btn(o,q[1][k],0,function(){answer(k)});if(g.w.indexOf(k)>-1){b.className='bad';b.disabled=true}if(done){b.disabled=true;if(k===0)b.className='good'}});
+ $('fact').innerHTML='';
+ if(done){var b=document.createElement('b');b.textContent=g.d===1?(g.w.length?'Rätt! 1 poäng till ':'Rätt! 2 poäng till ')+g.n[t]:'Ingen tog den';$('fact').appendChild(b);$('fact').appendChild(document.createTextNode(q[2]))}
+ var last=g.i===g.s.length-1;$('next').hidden=!done;$('next').textContent=g.q<2?'Nästa fråga':last?'Visa resultatet':'Nästa låt';$('skip').hidden=last;
+ var f=done?$('next'):o.querySelector('button:not([disabled])');if(f)f.focus();
+ if(cur!==g.i){cur=g.i;vi=0;video()}
+}
+function answer(k){if(g.d)return;if(k===0){g.p[turn()]+=g.w.length?1:2;g.d=1}else{g.w.push(k);if(g.w.length===2)g.d=2}save();draw()}
+function step(){g.w=[];g.d=0;if(g.q<2)g.q++;else if(g.i<g.s.length-1){g.i++;g.q=0}else return finish();save();draw()}
+function finish(){
+ try{localStorage.removeItem('quiz1')}catch(e){}
+ if(yt&&yt.stopVideo)yt.stopVideo();
+ var m=Math.max.apply(0,g.p),w=g.n.filter(function(_,i){return g.p[i]===m}),r=$('res');
+ $('win').textContent=g.n.length===1?m+' av '+g.s.length*6+' poäng':w.length>1?'Oavgjort: '+w.join(' och '):w[0]+' vinner!';
+ r.innerHTML='';g.n.map(function(n,i){return[n,g.p[i]]}).sort(function(a,b){return b[1]-a[1]}).forEach(function(x){var d=document.createElement('div');d.className='res';d.innerHTML='<span></span><i></i><em></em>';d.children[0].textContent=x[0];d.children[1].style.width=(m?x[1]/m*45:0)+'%';d.children[2].textContent=x[1]+' poäng';r.appendChild(d)});
+ show('end');$('re').focus();
+}
+function fail(){
+ var ids=S[g.s[g.i]][0];if(ytReady&&++vi<ids.length)return video();
+ var e=$('err'),a=document.createElement('a');e.innerHTML='';e.appendChild(document.createTextNode('Videon går inte att visa här. '));a.href='https://www.youtube.com/watch?v='+ids[0];a.target='_blank';a.rel='noopener';a.textContent='Öppna den på YouTube';e.appendChild(a);e.appendChild(document.createTextNode(' eller fortsätt med frågorna.'));e.hidden=false;
+}
+function video(){
+ $('err').hidden=true;var id=S[g.s[g.i]][0][vi];
+ if(!ytReady)return;
+ if(yt){if(yt.loadVideoById)yt.loadVideoById(id);return}
+ yt=new YT.Player('yt',{videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,disablekb:1,origin:location.origin},events:{
+  onReady:function(e){var f=e.target.getIframe();f.tabIndex=-1;e.target.loadVideoById(S[g.s[g.i]][0][vi])},onError:fail}});
+}
+window.onYouTubeIframeAPIReady=function(){ytReady=true;if(g&&!$('game').hidden)video()};
+var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=function(){if(g&&!$('game').hidden)fail();else window.ytBad=true};document.head.appendChild(sc);
+$('go').onclick=function(){start();if(window.ytBad)fail()};
+$('next').onclick=step;$('re').onclick=function(){g=null;setup();show('start');$('resume').hidden=true;$('go').focus()};
+$('play').onclick=function(){if(yt&&yt.getPlayerState)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
+$('again').onclick=function(){if(yt&&yt.seekTo){yt.seekTo(0,true);yt.playVideo()}};
+$('skip').onclick=function(){g.w=[];g.d=0;g.i++;g.q=0;save();draw()};
+var old=load();if(old&&old.s&&old.o){$('resume').hidden=false;$('resume').onclick=function(){g=old;cur=-1;show('game');draw();if(window.ytBad)fail()}}
+setup();$('go').focus();
+/* Fjärrkontroll: pilarna flyttar till närmaste knapp. Fokus hämtas tillbaka från videon. */
+addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'){a.blur();window.focus();var f=$('next').hidden?$('opts').querySelector('button:not([disabled])'):$('next');if(f)f.focus()}},300)});
+addEventListener('keydown',function(e){
+ var d={ArrowLeft:0,ArrowUp:1,ArrowRight:2,ArrowDown:3}[e.key];if(d===undefined)d={37:0,38:1,39:2,40:3}[e.keyCode];if(d===undefined)return;
+ var a=document.activeElement;if(a.tagName==='INPUT'&&(d===0||d===2))return;
+ var all=[].filter.call(document.querySelectorAll('button,input'),function(x){return !x.disabled&&x.offsetParent&&x!==a}),r=a.getBoundingClientRect(),best=null,bs=1e9;
+ if(a===document.body){if(all[0])all[0].focus();e.preventDefault();return}
+ all.forEach(function(x){var c=x.getBoundingClientRect(),dx=Math.max(c.left-r.right,r.left-c.right,0),dy=Math.max(c.top-r.bottom,r.top-c.bottom,0),
+  ok=d===0?c.right<=r.left+2:d===2?c.left>=r.right-2:d===1?c.bottom<=r.top+2:c.top>=r.bottom-2,v=d%2?dy+dx*3:dx+dy*3;v+=d%2?Math.abs(c.left-r.left)*.05:Math.abs(c.top-r.top)*.05;if(ok&&v<bs){bs=v;best=x}});
+ if(best){best.focus();e.preventDefault()}
+});
+})();
+</script></body></html>
