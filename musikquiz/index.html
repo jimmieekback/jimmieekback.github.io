@@ -75,7 +75,7 @@ body.phone .res{font-size:1.1rem}body.phone .res span{width:6rem}
 <p>Titta på videon och svara på tre kluriga frågor per låt. Rätt ger 2 poäng. Vid fel får nästa lag chansen på 1 poäng.</p>
 <div class="lab">Antal lag</div><div class="row" id="nT"></div>
 <div class="lab">Lagnamn (går bra att lämna)</div><div class="row" id="names"></div>
-<div class="lab">Antal låtar</div><div class="row" id="nS"></div>
+<div class="lab">Antal låtar (alla önskelåtar är med från 16)</div><div class="row" id="nS"></div>
 <button class="main" id="go">Starta quizet</button> <button id="resume" hidden>Fortsätt förra spelet</button></div>
 </section>
 <section id="game" hidden>
@@ -164,10 +164,63 @@ var S=[
 [['Zi_XLOBDo_Y'],'Billie Jean','Michael Jackson','80-talspop och soul',[
 ['Vem spelar bas på inspelningen?',['Louis Johnson','Bernard Edwards','Marcus Miller','Nathan Watts'],'Han var ena halvan av The Brothers Johnson.'],
 ['Bruce Swedien mixade låten 91 gånger. Vilken mix hamnade på skivan?',['Nummer 2','Nummer 91','Nummer 47','Nummer 13'],'Quincy Jones bad att få höra den tidiga mixen igen.'],
-['Vilken annan klassisk video har samma regissör?',['a-ha – Take On Me','Peter Gabriel – Sledgehammer','Madonna – Vogue','Michael Jackson – Thriller'],'Steve Barron gjorde båda.']]]
+['Vilken annan klassisk video har samma regissör?',['a-ha – Take On Me','Peter Gabriel – Sledgehammer','Madonna – Vogue','Michael Jackson – Thriller'],'Steve Barron gjorde båda.']]],
+/* Önskelåtar (index 19 och uppåt) prioriteras i urvalet. */
+[['gYjB4ShXVyo','CfrfXSsp0wY'],'Färger i en vind','Heléne Lundström, ur Pocahontas','Disney på svenska',[
+['Vem skrev den svenska texten?',['Monica Forsberg','Ingela Forsman','Britt G. Hallqvist','Doreen Denning'],'Hon har även skrivit många schlagertexter.'],
+['Vem sjunger låten i filmens engelska original?',['Judy Kuhn','Lea Salonga','Jodi Benson','Paige O’Hara'],'Kuhn sjöng, medan Irene Bedard gjorde talrösten.'],
+['Originalets textförfattare Stephen Schwartz skrev senare vilken musikal?',['Wicked','Rent','Hairspray','Mamma Mia!'],'Han skrev även Godspell och Pippin.']]],
+[['kSNmiOGTP8E','pF13ssJPMv8','W5SGEJapr74'],'Skönheten och odjuret','Tommy Körberg och Sofia Källgren','Disney på svenska',[
+['Textförfattaren Howard Ashman hade tidigare skrivit vilken musikal?',['Little Shop of Horrors','A Chorus Line','Cats','Sweeney Todd'],'Den skrev han också med Alan Menken. Ashman dog innan Skönheten och odjuret hade premiär.'],
+['Vem sjöng popversionen med Céline Dion?',['Peabo Bryson','Aaron Neville','James Ingram','Luther Vandross'],'Året därpå hade Bryson en Disneyhit till, med A Whole New World.'],
+['Vilken plats fick Tommy Körberg i Eurovision 1988 med Stad i ljus?',['12','5','9','18'],'Céline Dion vann samma år, för Schweiz.']]],
+[['f5qICl3Fr3w','AVL9jNxj7z8'],'What You Waiting For?','Gwen Stefani','2000-talspop',[
+['Vem skrev låten tillsammans med Gwen Stefani?',['Linda Perry','Pharrell Williams','Cathy Dennis','Kara DioGuardi'],'Perry sjöng tidigare i 4 Non Blondes.'],
+['Vilken bok leker videon med?',['Alice i Underlandet','Trollkarlen från Oz','Peter Pan','Snövit'],'Stefani spelar flera av bokens figurer.'],
+['Videons regissör Francis Lawrence gjorde senare vilken film?',['I Am Legend','300','Tron: Legacy','Watchmen'],'Han regisserade även flera av Hungerspelen-filmerna.']]],
+[['XpqqjU7u5Yc'],'How Deep Is Your Love','Bee Gees','Disco',[
+['För vilken sångerska var låten först tänkt?',['Yvonne Elliman','Donna Summer','Olivia Newton-John','Barbra Streisand'],'Hon fick i stället If I Can’t Have You till samma film.'],
+['Vid vilken fransk studio arbetade gruppen med filmlåtarna?',['Château d’Hérouville','Studio Miraval','Super Bear','Studio Guillaume Tell'],'Bowie och Elton John hade redan spelat in där.'],
+['Vilken grupp fick en brittisk etta med sin cover 1996?',['Take That','Boyzone','Westlife','East 17'],'Det blev gruppens sista singel före uppbrottet.']]],
+[['RIZdjT1472Y'],'Human','The Killers','Indierock',[
+['Vilken författare inspirerade den omdiskuterade textraden i refrängen?',['Hunter S. Thompson','Jack Kerouac','Charles Bukowski','Kurt Vonnegut'],'Han ska ha varnat för att Amerika fostrade en generation dansare.'],
+['Vem producerade låten med bandet?',['Stuart Price','Flood','Alan Moulder','Brian Eno'],'Price hade dessförinnan gjort Madonnas Confessions on a Dance Floor.'],
+['Bandet tog sitt namn från ett påhittat band i vems video?',['New Order','The Cure','Pulp','Duran Duran'],'Namnet syns på bastrumman i Crystal.']]],
+[['QUvVdTlA23w'],'Sweet Dreams','Marilyn Manson','Industrimetall',[
+['På vilken skiva kom covern?',['Smells Like Children','Portrait of an American Family','Antichrist Superstar','Mechanical Animals'],'Det är en ep från 1995.'],
+['Vem producerade den med bandet?',['Trent Reznor','Al Jourgensen','Flood','Rick Rubin'],'Manson låg på Reznors skivbolag Nothing Records.'],
+['Vem regisserade videon?',['Dean Karr','Floria Sigismondi','Samuel Bayer','Mark Romanek'],'Sigismondi gjorde i stället The Beautiful People.']]],
+[['5anLPw0Efmo'],'My Immortal','Evanescence','Gotisk rock',[
+['I vilken stad är videon inspelad?',['Barcelona','Prag','Paris','Lissabon'],'Den spelades in i de gotiska kvarteren hösten 2003.'],
+['Vilken film hade med både den här låten och Bring Me to Life?',['Daredevil','Underworld','Elektra','The Punisher'],'Filmen från 2003 gav bandet det stora genombrottet.'],
+['Från vilken stad kommer bandet?',['Little Rock','Nashville','Tulsa','Austin'],'Amy Lee och Ben Moody möttes på ett ungdomsläger i Arkansas.']]],
+[['2s3iGpDqQpQ'],'Falling Away from Me','Korn','Nu metal',[
+['I vilken tv-serie spelades låten för första gången?',['South Park','The Simpsons','Family Guy','Beavis and Butt-Head'],'Bandet medverkade i Halloweenavsnittet 1999.'],
+['Vem regisserade videon?',['Fred Durst','Jonathan Davis','McG','Joseph Kahn'],'Limp Bizkits sångare satt i regissörsstolen.'],
+['Hur valdes omslaget till albumet Issues?',['Tävling bland fansen','Lottning på en konsert','Skiss av Todd McFarlane','Teckning av bandets barn'],'Todd McFarlane gjorde omslaget till Follow the Leader.']]],
+[['p3j2NYZ8FKs'],'West End Girls','Pet Shop Boys','Synthpop',[
+['Vem producerade den första versionen från 1984?',['Bobby Orlando','Giorgio Moroder','Arthur Baker','Trevor Horn'],'Den blev en klubbhit, men det var omtagningen som blev etta.'],
+['Vem producerade versionen som blev etta?',['Stephen Hague','Trevor Horn','Daniel Miller','Mike Stock'],'Hague arbetade senare med New Order på True Faith.'],
+['Vilken dikt har Neil Tennant angett som inspiration?',['The Waste Land','Howl','The Raven','Ozymandias'],'T.S. Eliots många berättarröster gav idén till textens växlande röster.']]],
+[['Oe9VB8t3m2w','j8fHNdrZTSI'],'It’s All Coming Back to Me Now','Céline Dion','Powerballad',[
+['Vilken grupp gav ut originalet 1989?',['Pandora’s Box','Fire Inc.','Heart','Vixen'],'Gruppen var Jim Steinmans eget projekt.'],
+['Vilken roman inspirerade Jim Steinman?',['Svindlande höjder','Jane Eyre','Dracula','Rebecca'],'Han ville skriva sin mest passionerade kärlekssång.'],
+['Vem sjöng duetten med Meat Loaf 2006?',['Marion Raven','Lene Marlin','Bonnie Tyler','Cher'],'Norskan var tidigare ena halvan av M2M.']]],
+[['UCCyoocDxBA'],'Helena','My Chemical Romance','Emo',[
+['Vem handlar låten om?',['Bröderna Ways mormor','Gerard Ways lärare','Frank Ieros syster','En rollfigur hos Poe'],'Elena uppmuntrade Gerard Way att sjunga och måla.'],
+['Videons regissör Marc Webb långfilmsdebuterade med vilken film?',['(500) Days of Summer','Juno','Garden State','Scott Pilgrim vs. the World'],'Därefter gjorde han The Amazing Spider-Man.'],
+['Vem producerade albumet?',['Howard Benson','Rob Cavallo','Butch Walker','Jerry Finn'],'Cavallo producerade i stället nästa album, The Black Parade.']]],
+[['dGR65RWwzg8'],'I’m with You','Avril Lavigne','Poprock',[
+['Vilket låtskrivarteam skrev låten med Lavigne?',['The Matrix','Stargate','The Neptunes','Xenomania'],'Trion var också med och skrev Complicated och Sk8er Boi.'],
+['Vilken artist samplade låten i Cheers (Drink to That)?',['Rihanna','Kesha','Nicki Minaj','Katy Perry'],'Lavigne dyker själv upp i den videon.'],
+['Vilken fotograf regisserade videon?',['David LaChapelle','Anton Corbijn','Herb Ritts','Mario Testino'],'Han gjorde även Christina Aguileras Dirrty.']]],
+[['IcrbM1l_BoI'],'Wake Me Up','Avicii','EDM',[
+['Medförfattaren Mike Einziger är gitarrist i vilket band?',['Incubus','311','Hoobastank','Maroon 5'],'Han spelar också den akustiska gitarren i låten.'],
+['På vilken festival spelades låten live första gången?',['Ultra i Miami','Coachella','Tomorrowland','Summerburst'],'Publiken 2013 blev förbryllad av banjon och countrytonerna.'],
+['Dan Tyminski sjunger på uppföljaren Hey Brother. I vilken film är han George Clooneys sångröst?',['O Brother, Where Art Thou?','Leatherheads','Crazy Heart','Cold Mountain'],'Där sjunger han I Am a Man of Constant Sorrow.']]]
 ];
 (function(){
-var $=function(i){return document.getElementById(i)},T=2,L=12,names=['Lag 1','Lag 2','Lag 3','Lag 4'],g=null,yt=null,ytReady=false,cur=-1,vi=0;
+var $=function(i){return document.getElementById(i)},T=2,L=16,names=['Lag 1','Lag 2','Lag 3','Lag 4'],g=null,yt=null,ytReady=false,cur=-1,vi=0;
 function size(){var w=innerWidth,h=innerHeight,tv=w>h&&w>=700;document.documentElement.style.fontSize=(tv?Math.min(w/80,h/45):16)+'px';document.body.className=tv?'':'phone'}
 size();addEventListener('resize',size);
 function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -178,11 +231,11 @@ function btn(p,t,on,f){var b=document.createElement('button');b.textContent=t;if
 function setup(foc){
  var a=$('nT'),b=$('nS'),n=$('names'),k;a.innerHTML=b.innerHTML=n.innerHTML='';
  [1,2,3,4].forEach(function(i){k=btn(a,''+i,i===T,function(){T=i;setup('t')});k.setAttribute('aria-pressed',i===T);if(foc==='t'&&i===T)k.focus()});
- [8,12,16].forEach(function(i){k=btn(b,i+' låtar',i===L,function(){L=i;setup('s')});k.setAttribute('aria-pressed',i===L);if(foc==='s'&&i===L)k.focus()});
+ [8,16,24,32].forEach(function(i){k=btn(b,i+' låtar',i===L,function(){L=i;setup('s')});k.setAttribute('aria-pressed',i===L);if(foc==='s'&&i===L)k.focus()});
  for(var i=0;i<T;i++)(function(i){var x=document.createElement('input');x.id='name'+i;x.maxLength=12;x.value=names[i];x.setAttribute('aria-label','Namn på lag '+(i+1));x.oninput=function(){names[i]=x.value};n.appendChild(x)})(i);
 }
 function start(){
- var ids=mix(S.map(function(_,i){return i})).slice(0,L);
+ var all=S.map(function(_,i){return i}),ids=mix(mix(all.filter(function(i){return i>18})).concat(mix(all.filter(function(i){return i<19}))).slice(0,L));
  g={n:names.slice(0,T).map(function(x,i){return x.trim()||'Lag '+(i+1)}),p:[0,0,0,0].slice(0,T),s:ids,o:ids.map(function(){return[0,1,2].map(function(){return mix([0,1,2,3])})}),i:0,q:0,w:[],d:0};
  save();cur=-1;show('game');draw();
 }
